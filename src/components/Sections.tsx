@@ -159,7 +159,7 @@ export function Projects() {
         {shown.map((p, i) => (
           <details key={p.id} className="card">
             <summary>
-              <span className="idx">{String(i + 1).padStart(2, '0')} · <Ph>{p.kind}</Ph> · {p.duration}</span>
+              <span className="idx">{String(i + 1).padStart(2, '0')} · <Ph>{p.kind}</Ph></span>
               <h4>{p.name}</h4>
               <p className="small">{p.summary}</p>
               <Tags items={p.stack} />
@@ -167,6 +167,7 @@ export function Projects() {
             <dl className="p-details">
               <div><dt>Goal</dt><dd>{p.goal}</dd></div>
               <div><dt>My role</dt><dd><Ph>{p.role}</Ph></dd></div>
+              <div><dt>Duration</dt><dd>{p.duration}</dd></div>
             </dl>
           </details>
         ))}
