@@ -129,8 +129,8 @@ export function About() {
       {education.map((e) => (
         <div key={e.title} className="formation">
           <div>
-            <span className="idx">Education</span>
             <h3>{e.title}</h3>
+            <span className="idx">Education</span>
           </div>
           <div className="formation-meta">
             <p>{e.place}</p>
@@ -140,12 +140,12 @@ export function About() {
       ))}
       <div className="certs">
         <details className="card">
-          <summary><span className="idx">{defense.date}</span><h4>{defense.title}</h4></summary>
+          <summary><h4>{defense.title}</h4><span className="idx">{defense.date}</span></summary>
           <p className="small"><Ph>{defense.detail}</Ph></p>
         </details>
         {certifications.map((c) => (
           <details key={c.title} className="card">
-            <summary><span className="idx">{c.issuer} · <Ph>{c.date}</Ph></span><h4>{c.title}</h4></summary>
+            <summary><h4>{c.title}</h4><span className="idx">{c.issuer} · <Ph>{c.date}</Ph></span></summary>
             <p className="small"><Ph>{c.detail}</Ph></p>
             {safeHref(c.href) ? <a href={safeHref(c.href)}>View document</a> : <p className="small"><Ph>[document link or PDF]</Ph></p>}
           </details>

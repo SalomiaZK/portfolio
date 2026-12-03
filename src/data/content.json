@@ -8,25 +8,25 @@
   "contacts": [
     {
       "label": "E-mail",
-      "value": "[your email address]",
-      "href": ""
+      "value": "salomia.razakarivony@gmail.com",
+      "href": "mailto:salomia.razakarivony@gmail.com"
     },
     {
       "label": "GitHub",
-      "value": "[GitHub link]",
-      "href": ""
+      "value": "github.com/SalomiaZK",
+      "href": "https://github.com/SalomiaZK"
     },
     {
       "label": "LinkedIn",
-      "value": "[LinkedIn link]",
-      "href": ""
+      "value": "Salomia Razakarivony",
+      "href": "https://www.linkedin.com/in/salomia-razakarivony-776005350/"
     }
   ],
   "education": [
     {
       "title": "Bachelor's degree in computer science",
       "place": "Haute École d'Informatique (HEI), Madagascar",
-      "period": "[Years: start – 2026]",
+      "period": "2023 – 2026",
       "detail": "Academic projects as a team, in pairs and solo (see Projects). Final-year project defended in November 2026."
     }
   ],
