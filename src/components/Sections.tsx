@@ -8,6 +8,13 @@ const NAV = [['top', 'Home'], ['about', 'Journey'], ['stack', 'Stack'], ['experi
 export function Header() {
   const [active, setActive] = useState('top')
   const [scrolled, setScrolled] = useState(false)
+  const [light, setLight] = useState(() => document.documentElement.dataset.theme === 'light')
+  const toggleTheme = () => {
+    const next = !light
+    setLight(next)
+    document.documentElement.dataset.theme = next ? 'light' : 'dark'
+    try { localStorage.setItem('theme', next ? 'light' : 'dark') } catch { /* private mode */ }
+  }
   useEffect(() => {
     const io = new IntersectionObserver(
       (es) => es.forEach((e) => e.isIntersecting && setActive(e.target.id)),
@@ -29,6 +36,7 @@ export function Header() {
           ))}
         </ul>
       </nav>
+      <button className="theme-toggle" onClick={toggleTheme} aria-label={light ? 'Switch to dark mode' : 'Switch to light mode'} title={light ? 'Dark mode' : 'Light mode'}>{light ? '☾' : '☀'}</button>
     </header>
   )
 }
