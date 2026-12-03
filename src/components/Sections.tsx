@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react'
-import { certifications, contacts, defense, education, experience, profile, projects, stack } from '../data/content'
+import { safeHref } from '../data/content'
+import { useContent } from '../data/useContent'
 import { contactIcon, iconUrl } from '../data/icons'
 import { Ph } from './Ph'
 
 const NAV = [['top', 'Home'], ['about', 'Journey'], ['stack', 'Stack'], ['experience', 'Experience'], ['projects', 'Projects'], ['contact', 'Contact']]
 
 export function Header() {
+  const { profile } = useContent()
   const [active, setActive] = useState('top')
   const [scrolled, setScrolled] = useState(false)
   const [light, setLight] = useState(() => document.documentElement.dataset.theme === 'light')
@@ -46,6 +48,7 @@ const Spark = ({ className }: { className: string }) => (
 )
 
 export function ContactIcons({ big }: { big?: boolean }) {
+  const { contacts } = useContent()
   return (
     <ul className={`contact-icons${big ? ' big' : ''}`} aria-label="Contacts">
       {contacts.map((c) => {
@@ -53,8 +56,8 @@ export function ContactIcons({ big }: { big?: boolean }) {
         const inner = url ? <img src={url} alt="" width="22" height="22" /> : <span aria-hidden="true">✉</span>
         return (
           <li key={c.label}>
-            {c.href
-              ? <a href={c.href} aria-label={c.label} title={c.label}>{inner}</a>
+            {safeHref(c.href)
+              ? <a href={safeHref(c.href)} aria-label={c.label} title={c.label}>{inner}</a>
               : <span className="off" title={`${c.label}: to be filled in`} role="img" aria-label={`${c.label}: to be filled in`}>{inner}</span>}
           </li>
         )
@@ -64,6 +67,7 @@ export function ContactIcons({ big }: { big?: boolean }) {
 }
 
 export function Hero() {
+  const { profile, projects, experience, certifications } = useContent()
   const stats = [
     [projects.length, 'projects'],
     [experience.apps.length, `apps at ${experience.company}`],
@@ -77,14 +81,14 @@ export function Hero() {
         <h1 id="hero-title"><Ph>{profile.name}</Ph></h1>
         <p className="role"><span className="hl">{profile.role}</span></p>
         <ContactIcons />
-        <a className="btn" href={profile.cv} download>Download my CV</a>
+        <a className="btn" href={safeHref(profile.cv)} download>Download my CV</a>
         <dl className="stats-card">
           {stats.map(([n, label]) => <div key={label}><dd>{n}</dd><dt>{label}</dt></div>)}
         </dl>
         </div>
         <div className="portrait-wrap">
           <Spark className="s1" /><Spark className="s2" /><Spark className="s3" />
-          <img className="portrait" src="/images/profile.png" alt="Portrait" width="260" height="290" />
+          <img className="portrait" src={safeHref(profile.photo)} alt="Portrait" width="260" height="290" />
         </div>
       </div>
     </section>
@@ -119,6 +123,7 @@ const Tags = ({ items }: { items: string[] }) => (
 )
 
 export function About() {
+  const { education, defense, certifications } = useContent()
   return (
     <Band id="about" tone="band-magenta" title={<>My <span className="hl">journey</span></>}>
       {education.map((e) => (
@@ -142,7 +147,7 @@ export function About() {
           <details key={c.title} className="card">
             <summary><span className="idx">{c.issuer} · <Ph>{c.date}</Ph></span><h4>{c.title}</h4></summary>
             <p className="small"><Ph>{c.detail}</Ph></p>
-            {c.href ? <a href={c.href}>View document</a> : <p className="small"><Ph>[document link or PDF]</Ph></p>}
+            {safeHref(c.href) ? <a href={safeHref(c.href)}>View document</a> : <p className="small"><Ph>[document link or PDF]</Ph></p>}
           </details>
         ))}
       </div>
@@ -151,23 +156,24 @@ export function About() {
 }
 
 export function Projects() {
+  const { projects } = useContent()
   const [all, setAll] = useState(false)
   const shown = all ? projects : projects.slice(0, 4)
   return (
     <Band id="projects" tone="band-indigo" title={<>My <span className="hl">projects</span> <small>academic · HEI</small></>}>
       <div className="tiles">
-        {shown.map((p, i) => (
+        {shown.map((p) => (
           <details key={p.id} className="card">
             <summary>
-              <span className="idx">{String(i + 1).padStart(2, '0')} · <Ph>{p.kind}</Ph></span>
               <h4>{p.name}</h4>
               <p className="small">{p.summary}</p>
+              <span className="idx"><Ph>{p.kind}</Ph></span>
               <Tags items={p.stack} />
             </summary>
             <dl className="p-details">
-              <div><dt>Goal</dt><dd>{p.goal}</dd></div>
-              <div><dt>My role</dt><dd><Ph>{p.role}</Ph></dd></div>
-              <div><dt>Duration</dt><dd>{p.duration}</dd></div>
+              <div><dt title="Goal"><DetailIcon d={DETAIL_ICONS.goal} label="Goal" /></dt><dd>{p.goal}</dd></div>
+              <div><dt title="My role"><DetailIcon d={DETAIL_ICONS.role} label="My role" /></dt><dd><Ph>{p.role}</Ph></dd></div>
+              <div><dt title="Duration"><DetailIcon d={DETAIL_ICONS.duration} label="Duration" /></dt><dd>{p.duration}</dd></div>
             </dl>
           </details>
         ))}
@@ -179,24 +185,33 @@ export function Projects() {
   )
 }
 
-const AppIcon = ({ name }: { name: string }) => (
+const DETAIL_ICONS = {
+  goal: <><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="4.5" /><circle cx="12" cy="12" r=".8" /></>,
+  role: <><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" /></>,
+  duration: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>,
+}
+const DetailIcon = ({ d, label }: { d: React.ReactNode; label: string }) => (
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" role="img" aria-label={label}>{d}</svg>
+)
+
+const AppIcon = ({ index }: { index: number }) => (
   <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    {name === 'Asa'
+    {index % 2 === 0
       ? <><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M9 7V5a1 1 0 011-1h4a1 1 0 011 1v2M3 13h18" /></>
       : <><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z" /><path d="M9 12l2 2 4-4" /></>}
   </svg>
 )
 
 export function Experience() {
-  const e = experience
+  const e = useContent().experience
   return (
     <Band id="experience" tone="band-ivory" title={<>My <span className="hl">experience</span></>}>
       <p className="meta">{e.company} · {e.type} · <Ph>{e.period}</Ph></p>
       <p className="lede">{e.note}</p>
       <div className="apps">
-        {e.apps.map((a) => (
+        {e.apps.map((a, i) => (
           <article key={a.name} className="long">
-            <div className="app-icon"><AppIcon name={a.name} /></div>
+            <div className="app-icon"><AppIcon index={i} /></div>
             <div className="long-body">
               <h3>{a.name}</h3>
               <p>{a.intro}</p>
@@ -213,41 +228,42 @@ export function Experience() {
   )
 }
 
-// Three rows (5, 4, 3). The remaining technologies float around them.
-const ORBIT = [
-  ['Java', 'Spring Boot', 'NestJS', 'Express.js', 'Python'],
-  ['React.js', 'Next.js', 'TypeScript', 'PostgreSQL'],
-  ['Prisma', 'Git / GitHub', 'Gradle'],
-]
+const Icon = ({ name, size }: { name: string; size: number }) =>
+  iconUrl(name)
+    ? <img src={iconUrl(name)} alt="" width={size} height={size} loading="lazy" />
+    : <b className="glyph" aria-hidden="true" style={size > 40 ? { width: '4.2rem', height: '4.2rem' } : undefined}>{'{ }'}</b>
+
+// Technologies marked "orbit" in the admin fill three rows (5, 4, 3); the others float around them.
+const ROWS = [5, 4, 3]
 
 export function Stack() {
+  const { stack } = useContent()
   const all = stack.flatMap((g) => g.items)
-  const find = (n: string) => all.find((i) => i.name === n)!
-  const shown = new Set(ORBIT.flat())
-  const rest = all.filter((i) => !shown.has(i.name))
+  const main = all.filter((i) => i.orbit).slice(0, 12)
+  const rest = all.filter((i) => !main.includes(i))
+  const rows: (typeof main)[] = []
+  let at = 0
+  for (const n of ROWS) { rows.push(main.slice(at, at + n)); at += n }
   let k = 0
   return (
     <Band id="stack" tone="band-space" title={<>My <span className="hl">stack</span></>}>
       <div className="orbit">
-        {ORBIT.map((row, r) => (
+        {rows.filter((row) => row.length).map((row, r) => (
           <ul key={r} className="orbit-row" aria-label={`Technologies, row ${r + 1}`}>
-            {row.map((n) => {
-              const it = find(n)
-              return (
-                <li key={n} className="planet" tabIndex={0} style={{ '--i': k++ } as React.CSSProperties}>
-                  <img src={iconUrl(n)} alt="" width="44" height="44" loading="lazy" />
-                  <strong>{n}</strong>
-                  <span>{it.usedIn.length ? it.usedIn.join(' · ') : <Ph>[to be linked]</Ph>}</span>
-                </li>
-              )
-            })}
+            {row.map((it) => (
+              <li key={it.name} className="planet" tabIndex={0} style={{ '--i': k++ } as React.CSSProperties}>
+                <Icon name={it.name} size={44} />
+                <strong>{it.name}</strong>
+                <span>{it.usedIn.length ? it.usedIn.join(' · ') : <Ph>[to be linked]</Ph>}</span>
+              </li>
+            ))}
           </ul>
         ))}
       </div>
       <div className="drifters">
         {rest.map((it, n) => (
-          <div key={it.name} className={`planet small d${n}`} tabIndex={0} style={{ '--i': n + 3 } as React.CSSProperties}>
-            {iconUrl(it.name) ? <img src={iconUrl(it.name)} alt="" width="32" height="32" loading="lazy" /> : <b className="glyph" aria-hidden="true">{'{ }'}</b>}
+          <div key={it.name} className={`planet small d${n % 4}`} tabIndex={0} style={{ '--i': n + 3 } as React.CSSProperties}>
+            <Icon name={it.name} size={32} />
             <strong>{it.name}</strong>
             <span>{it.usedIn.length ? it.usedIn.join(' · ') : <Ph>[to be linked]</Ph>}</span>
           </div>

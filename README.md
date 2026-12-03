@@ -1,32 +1,17 @@
-# React + TypeScript + Vite
+# Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React + TypeScript + Vite front end, with a small Node/Express server for the admin space.
 
-Currently, two official plugins are available:
+## Run
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+cp .env.example .env        # then set ADMIN_PASSWORD (8+ characters)
+npm install
+npm run server              # API + admin on http://localhost:3001
+npm run dev                 # site on http://localhost:5173 (proxies /api to the server)
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+- Admin: open `/admin`, log in, edit any section, click **Save**. Changes are stored in `server/data/content.json` and uploaded files in `server/uploads/` (both git-ignored).
+- The first start copies `src/data/content.json` (the default content) to `server/data/content.json`.
+- Production: `npm start` builds the site and serves it, the API and `/admin` from one server.
+- Without the server, the site still works and shows the default content from `src/data/content.json`.

@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Admin : données et fichiers envoyés, secrets
+server/data/
+server/uploads/
+.env

@@ -1,0 +1,307 @@
+{
+  "profile": {
+    "name": "[First Last]",
+    "role": "Software Developer",
+    "photo": "/images/profile.png",
+    "cv": "/cv.pdf"
+  },
+  "contacts": [
+    {
+      "label": "E-mail",
+      "value": "[your email address]",
+      "href": ""
+    },
+    {
+      "label": "GitHub",
+      "value": "[GitHub link]",
+      "href": ""
+    },
+    {
+      "label": "LinkedIn",
+      "value": "[LinkedIn link]",
+      "href": ""
+    }
+  ],
+  "education": [
+    {
+      "title": "Bachelor's degree in computer science",
+      "place": "Haute École d'Informatique (HEI), Madagascar",
+      "period": "[Years: start – 2026]",
+      "detail": "Academic projects as a team, in pairs and solo (see Projects). Final-year project defended in November 2026."
+    }
+  ],
+  "defense": {
+    "title": "Final-year project defense",
+    "date": "November 2026",
+    "detail": "Haute École d'Informatique (HEI), Madagascar. [Project topic: to fill in]"
+  },
+  "certifications": [
+    {
+      "title": "End-of-training certificate",
+      "issuer": "Orange",
+      "detail": "[Training title]",
+      "date": "[Date]",
+      "href": ""
+    },
+    {
+      "title": "picoCTF 2026 certificate",
+      "issuer": "picoCTF",
+      "detail": "[Specify: participation, categories, ranking… only what is on the certificate]",
+      "date": "2026",
+      "href": ""
+    }
+  ],
+  "experience": {
+    "company": "Numer",
+    "type": "Work-study (alternance)",
+    "period": "[Period: start – end]",
+    "note": "I contributed to the development and maintenance of these applications within a team; I did not design them alone.",
+    "apps": [
+      {
+        "name": "Asa",
+        "intro": "Business application: development and maintenance.",
+        "points": [
+          "Java 21 / Spring Boot backend with Thymeleaf views.",
+          "PostgreSQL database hosted on Neon.",
+          "Authentication delegated to Casdoor via OAuth2.",
+          "Worked on several modules: missions, mission executions, financial plans, financial management and payroll-related features."
+        ],
+        "stack": [
+          "Java 21",
+          "Spring Boot",
+          "Thymeleaf",
+          "PostgreSQL",
+          "Neon",
+          "Casdoor",
+          "OAuth2",
+          "Gradle",
+          "Git"
+        ]
+      },
+      {
+        "name": "Vola",
+        "intro": "Spring Boot application focused on security and integration.",
+        "points": [
+          "Implemented and configured security mechanisms with Spring Security.",
+          "API Key authentication.",
+          "Login and Payments endpoints.",
+          "Integration with AWS API Gateway and AWS Lambda."
+        ],
+        "stack": [
+          "Spring Boot",
+          "Spring Security",
+          "API Key",
+          "AWS API Gateway",
+          "AWS Lambda"
+        ]
+      }
+    ]
+  },
+  "projects": [
+    {
+      "id": "tapakila",
+      "name": "Tapakila",
+      "kind": "Team",
+      "duration": "≈ 1 month",
+      "summary": "Ticketing management application.",
+      "goal": "Manage ticketing: the admin interface is built with React Admin, persistence with Prisma and PostgreSQL.",
+      "role": "Took part in the development. [Specify your part: modules, front or back?]",
+      "stack": [
+        "Next.js",
+        "React Admin",
+        "Prisma",
+        "PostgreSQL"
+      ]
+    },
+    {
+      "id": "restaurant",
+      "name": "Restaurant Management",
+      "kind": "Pair",
+      "duration": "≈ 1 month",
+      "summary": "Restaurant management application.",
+      "goal": "Model and expose a restaurant's data through a backend, with a PostgreSQL database.",
+      "role": "Developed as a pair. [Specify your share of the work]",
+      "stack": [
+        "Java",
+        "Spring Boot",
+        "PostgreSQL"
+      ]
+    },
+    {
+      "id": "presences",
+      "name": "Attendance Management",
+      "kind": "Solo",
+      "duration": "≈ 2 weeks",
+      "summary": "Attendance management application.",
+      "goal": "Track attendance in a Java backend application.",
+      "role": "Designed and developed alone.",
+      "stack": [
+        "Java",
+        "Spring Boot"
+      ]
+    },
+    {
+      "id": "patrimoine",
+      "name": "Wealth Management",
+      "kind": "Solo",
+      "duration": "≈ 3 weeks",
+      "summary": "Wealth management application.",
+      "goal": "Manage assets through an Express API and a typed React interface, with JSON storage.",
+      "role": "Designed and developed alone.",
+      "stack": [
+        "React",
+        "TypeScript",
+        "Express.js",
+        "JSON Database"
+      ]
+    },
+    {
+      "id": "weather",
+      "name": "Weather Dashboard",
+      "kind": "[Solo or team?]",
+      "duration": "≈ 3 weeks",
+      "summary": "Weather data dashboard.",
+      "goal": "Analyse and visualise weather data in a React dashboard fed by Python.",
+      "role": "[Specify your part: Python analysis, React interface?]",
+      "stack": [
+        "React.js",
+        "Python"
+      ]
+    }
+  ],
+  "stack": [
+    {
+      "group": "Backend",
+      "items": [
+        {
+          "name": "Java",
+          "usedIn": [
+            "Asa",
+            "Restaurant Management",
+            "Attendance Management"
+          ],
+          "orbit": true
+        },
+        {
+          "name": "Spring Boot",
+          "usedIn": [
+            "Asa",
+            "Vola",
+            "Restaurant Management",
+            "Attendance Management"
+          ],
+          "orbit": true
+        },
+        {
+          "name": "NestJS",
+          "usedIn": [],
+          "orbit": true
+        },
+        {
+          "name": "Express.js",
+          "usedIn": [
+            "Wealth Management"
+          ],
+          "orbit": true
+        },
+        {
+          "name": "Python",
+          "usedIn": [
+            "Weather Dashboard"
+          ],
+          "orbit": true
+        }
+      ]
+    },
+    {
+      "group": "Frontend",
+      "items": [
+        {
+          "name": "React.js",
+          "usedIn": [
+            "Tapakila",
+            "Wealth Management",
+            "Weather Dashboard"
+          ],
+          "orbit": true
+        },
+        {
+          "name": "Next.js",
+          "usedIn": [
+            "Tapakila"
+          ],
+          "orbit": true
+        },
+        {
+          "name": "TypeScript",
+          "usedIn": [
+            "Wealth Management"
+          ],
+          "orbit": true
+        }
+      ]
+    },
+    {
+      "group": "Data",
+      "items": [
+        {
+          "name": "PostgreSQL",
+          "usedIn": [
+            "Asa",
+            "Tapakila",
+            "Restaurant Management"
+          ],
+          "orbit": true
+        },
+        {
+          "name": "Prisma",
+          "usedIn": [
+            "Tapakila"
+          ],
+          "orbit": true
+        },
+        {
+          "name": "JSON Database",
+          "usedIn": [
+            "Wealth Management"
+          ],
+          "orbit": false
+        }
+      ]
+    },
+    {
+      "group": "Tools",
+      "items": [
+        {
+          "name": "Git / GitHub",
+          "usedIn": [
+            "Asa"
+          ],
+          "orbit": true
+        },
+        {
+          "name": "Gradle",
+          "usedIn": [
+            "Asa"
+          ],
+          "orbit": true
+        },
+        {
+          "name": "Postman",
+          "usedIn": [],
+          "orbit": false
+        },
+        {
+          "name": "Docker",
+          "usedIn": [],
+          "orbit": false
+        },
+        {
+          "name": "VS Code",
+          "usedIn": [],
+          "orbit": false
+        }
+      ]
+    }
+  ]
+}

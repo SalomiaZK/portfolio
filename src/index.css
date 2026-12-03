@@ -78,7 +78,7 @@ h2 small { font-size: .9rem; font-weight: 300; letter-spacing: 0; color: var(--m
 .case { display: grid; grid-template-columns: 1fr 1.4fr; gap: 1rem 2.5rem; padding: 2rem; margin-bottom: 1.25rem; background: var(--card); border: 1px solid var(--line); border-radius: 24px; }
 .case h3 { font-size: 1.8rem; margin-block: .25rem .5rem; }
 .case header p { margin: 0; color: var(--muted); }
-.idx { color: var(--accent); font-weight: 600; font-size: .85rem; text-transform: uppercase; letter-spacing: .1em; }
+.idx { display: block; margin: 0 0 .5rem; color: var(--accent); font-weight: 600; font-size: .85rem; text-transform: uppercase; letter-spacing: .1em; }
 .case dl { margin: 0; display: grid; gap: .9rem; }
 .case dt { color: var(--accent); font-size: .8rem; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; }
 .case dd { margin: 0; }
@@ -174,17 +174,17 @@ footer { padding: 2rem 1.25rem; text-align: center; background: var(--footer); c
 @media (max-width: 900px) { .certs { grid-template-columns: 1fr; } }
 
 /* Expérience : longues cartes avec icône */
-.apps { display: grid; grid-template-columns: 1fr; gap: 1rem; }
-.long { display: grid; grid-template-columns: auto 1fr auto; gap: 1.5rem; align-items: center; padding: 1.5rem 2rem; background: var(--card); border: 1px solid var(--line); border-radius: 28px; }
+.apps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; align-items: stretch; }
+.long { display: grid; grid-template-columns: 1fr; align-content: start; gap: 1.25rem; align-items: start; padding: 1.5rem 2rem; background: var(--card); border: 1px solid var(--line); border-radius: 28px; }
 .app-icon { display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: 20px; background: var(--plum); color: #fff; }
 .long h3 { font-size: 1.7rem; }
 .long p { margin: .25rem 0 0; color: var(--muted); }
 .long details { margin-top: .5rem; }
 .long summary { cursor: pointer; color: var(--at); font-weight: 500; font-size: .9rem; }
 .long .points { margin-top: .5rem; }
-.long .tags { grid-column: auto; justify-content: flex-end; max-width: 16rem; }
+.long .tags { grid-column: auto; justify-content: flex-start; flex-wrap: wrap; }
 .long .tech { background: var(--tile); }
-@media (max-width: 900px) { .long { grid-template-columns: 1fr; } .long .tags { justify-content: flex-start; max-width: none; } }
+@media (max-width: 900px) { .apps { grid-template-columns: 1fr; } }
 
 /* Stack : grandes cartes */
 .groups { gap: 1.25rem; }
@@ -266,7 +266,8 @@ footer { padding: 2rem 1.25rem; text-align: center; background: var(--footer); c
 .tiles .tech img { width: 20px; height: 20px; }
 .tiles .tech.txt { width: auto; padding-inline: .6rem; font-size: .7rem; }
 .p-details { margin: .75rem 0 0; display: grid; gap: .6rem; font-size: .9rem; }
-.p-details dt { color: var(--at); font-size: .7rem; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; }
+.p-details > div { display: flex; gap: .6rem; align-items: flex-start; }
+.p-details dt { color: var(--at); flex: none; display: flex; padding-top: .15rem; }
 .p-details dd { margin: 0; }
 .tiles .card { border-radius: 2px; }
 @media (max-width: 900px) { .tiles { grid-template-columns: 1fr; grid-auto-rows: auto; } .tiles .card { min-height: 0; } }
@@ -353,3 +354,35 @@ footer { padding: 2rem 1.25rem; text-align: center; background: var(--footer); c
 :root[data-theme="light"] .card:hover { border-color: var(--pop); }
 :root[data-theme="light"] .tech:hover { box-shadow: 0 0 0 2px var(--pop-lt); }
 :root[data-theme="light"] .hero::before { background: radial-gradient(40% 35% at 50% 25%, rgb(208 67 232 / .22), transparent 70%); }
+
+/* Espace admin (/admin) : utilise les couleurs du thème, ne touche pas au design du site. */
+.admin, .a-login, .a-loading { max-width: 56rem; margin: 0 auto; padding: 1.5rem; font-size: .95rem; }
+.a-login { max-width: 24rem; padding-top: 18vh; display: grid; gap: 1rem; }
+.a-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line, rgb(var(--w) / .2)); position: sticky; top: 0; background: var(--bg); z-index: 5; padding-top: .5rem; }
+.a-status { margin-left: auto; color: var(--at); }
+.admin button, .a-login button, .a-file { cursor: pointer; font: inherit; padding: .4rem .9rem; border-radius: 999px; border: 1px solid rgb(var(--w) / .3); background: transparent; color: var(--fg); }
+.admin button:disabled { opacity: .4; cursor: default; }
+.a-save { background: var(--pink) !important; color: var(--ink) !important; border-color: transparent !important; font-weight: 600; }
+.a-tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+.a-tabs button[aria-pressed="true"] { background: var(--pink); color: var(--ink); border-color: transparent; font-weight: 600; }
+.a-row { display: grid; gap: .25rem; margin-bottom: .75rem; }
+.a-row > span { color: var(--muted0); font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; }
+.a-row input[type="text"], .a-row input[type="password"], .a-row input[type="number"], .a-row textarea, .a-item-body > input { width: 100%; font: inherit; padding: .5rem .7rem; border-radius: 8px; border: 1px solid rgb(var(--w) / .3); background: rgb(var(--w) / .06); color: var(--fg); }
+.a-check { display: flex; align-items: center; gap: .5rem; }
+.a-group { border: 1px solid rgb(var(--w) / .2); border-radius: 12px; padding: .75rem 1rem 1rem; margin: 0 0 1rem; min-width: 0; }
+.a-group legend { padding: 0 .4rem; font-weight: 600; }
+.a-item { display: flex; gap: .75rem; align-items: flex-start; padding: .75rem; margin-bottom: .75rem; border: 1px dashed rgb(var(--w) / .25); border-radius: 10px; }
+.a-inline { padding: 0; border: 0; margin-bottom: .4rem; align-items: center; }
+.a-item-body { flex: 1; min-width: 0; }
+.a-tools { display: flex; gap: .3rem; }
+.a-tools button { padding: .25rem .6rem; }
+.admin .danger { color: #ff6b6b; border-color: #ff6b6b66; }
+.a-add { margin-top: .25rem; }
+.a-file { display: inline-block; justify-self: start; font-size: .85rem; }
+.a-err { color: #ff6b6b; margin: .25rem 0 0; }
+.a-loading { padding-top: 20vh; text-align: center; }
+
+/* Projets : les stacks en dernier dans la carte (après « + details ») */
+.tiles .card summary { display: flex; flex-direction: column; }
+.tiles .card summary::after { order: 1; }
+.tiles .card summary .tags { order: 2; margin-top: .75rem; }
