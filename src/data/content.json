@@ -33,7 +33,7 @@
   "defense": {
     "title": "Final-year project defense",
     "date": "November 2026",
-    "detail": "Haute École d'Informatique (HEI), Madagascar. [Project topic: to fill in]"
+    "detail": "Haute École d'Informatique (HEI), Madagascar. Topic: maintenance and evolution of Asa, a work-management tool: payslip generation, automatic reminders and contract management."
   },
   "certifications": [
     {
@@ -54,7 +54,7 @@
   "experience": {
     "company": "Numer",
     "type": "Work-study (alternance)",
-    "period": "[Period: start – end]",
+    "period": "February – October 2026",
     "note": "I contributed to the development and maintenance of these applications within a team; I did not design them alone.",
     "apps": [
       {
@@ -105,7 +105,7 @@
       "duration": "≈ 1 month",
       "summary": "Ticketing management application.",
       "goal": "Manage ticketing: the admin interface is built with React Admin, persistence with Prisma and PostgreSQL.",
-      "role": "Took part in the development. [Specify your part: modules, front or back?]",
+      "role": "Back-end development.",
       "stack": [
         "Next.js",
         "React Admin",
@@ -120,7 +120,7 @@
       "duration": "≈ 1 month",
       "summary": "Restaurant management application.",
       "goal": "Model and expose a restaurant's data through a backend, with a PostgreSQL database.",
-      "role": "Developed as a pair. [Specify your share of the work]",
+      "role": "Developed as a pair. Back-end development.",
       "stack": [
         "Java",
         "Spring Boot",
