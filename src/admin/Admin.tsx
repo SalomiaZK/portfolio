@@ -8,7 +8,7 @@ const TOKEN_KEY = 'admin-token'
 const LONG = new Set(['tagline', 'note', 'detail', 'goal', 'summary', 'intro'])
 const UPLOAD = new Set(['cv', 'photo', 'href'])
 // Listes d'objets (les autres listes sont des listes de textes).
-const OBJECT_LISTS = new Set(['contacts', 'education', 'certifications', 'apps', 'projects', 'stack', 'items'])
+const OBJECT_LISTS = new Set(['links', 'contacts', 'education', 'certifications', 'apps', 'projects', 'stack', 'items'])
 
 const labelOf = (k: string) => k.replace(/([A-Z])/g, ' $1').replace(/^./, (c) => c.toUpperCase())
 const clone = <T,>(v: T): T => JSON.parse(JSON.stringify(v))

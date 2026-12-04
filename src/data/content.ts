@@ -12,15 +12,16 @@ export interface Project {
   goal: string
   role: string
   stack: string[]
+  links?: { label: string; href: string }[]
 }
-export interface Application { name: string; intro: string; points: string[]; stack: string[] }
+export interface Application { name: string; intro: string; highlight?: string; points: string[]; stack: string[] }
 export interface StackItem { name: string; usedIn: string[]; orbit?: boolean }
 export interface Content {
   profile: { name: string; role: string; photo: string; cv: string }
   contacts: { label: string; value: string; href?: string }[]
   education: { title: string; place: string; period: string; detail: string }[]
   defense: { title: string; date: string; detail: string }
-  certifications: { title: string; issuer: string; detail: string; date: string; href?: string }[]
+  certifications: { title: string; issuer: string; detail: string; date: string; href?: string; image?: string }[]
   experience: { company: string; type: string; period: string; note: string; apps: Application[] }
   projects: Project[]
   stack: { group: string; items: StackItem[] }[]

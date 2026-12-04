@@ -396,3 +396,135 @@ footer { padding: 2rem 1.25rem; text-align: center; background: var(--footer); c
 .formation { border-left: 0; border-radius: 24px; border: 1px solid var(--line); }
 .formation h3 { font-size: clamp(1.3rem, 2.4vw, 1.7rem); margin: 0 0 .6rem; }
 #about .card summary h4 { margin: 0 0 .6rem; }
+.p-links { display: flex; flex-wrap: wrap; gap: .4rem 1rem; }
+.p-links a { color: var(--at); text-underline-offset: .2em; }
+
+/* Projets : cartes douces façon dashboard (en-tête, tags, pied avec bouton). */
+.pgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; align-items: stretch; }
+.pcard { display: flex; flex-direction: column; gap: .8rem; padding: 1.1rem 1.2rem; background: var(--card); border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 14px 34px rgb(var(--w) / .06); transition: transform .25s, box-shadow .25s; }
+.pcard:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgb(var(--w) / .1); }
+.pcard header { display: flex; align-items: center; gap: .8rem; }
+.pmark { flex: none; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--tile); color: var(--ink); font-weight: 700; box-shadow: 0 0 0 1px rgb(var(--w) / .14); }
+.pcard h4 { margin: 0; font-size: 1.15rem; font-weight: 600; line-height: 1.2; }
+.pcard header p { margin: .15rem 0 0; font-size: .85rem; color: var(--muted); line-height: 1.35; }
+.pcard .tags { margin: 0; }
+.pcard .tech { width: 2rem; min-width: 2rem; height: 2rem; padding: .25rem; border-radius: 10px; }
+.pcard .tech img { width: 18px; height: 18px; }
+.pcard .tech.txt { width: auto; padding-inline: .6rem; font-size: .7rem; }
+.pcard details summary { display: inline-block; cursor: pointer; list-style: none; font-size: .8rem; color: var(--at); padding: .2rem .7rem; border: 1px solid var(--line); border-radius: 999px; }
+.pcard details summary::-webkit-details-marker { display: none; }
+.pcard details[open] summary { margin-bottom: .5rem; }
+.pcard .pfoot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding-top: .6rem; border-top: 1px solid var(--line); }
+.pmeta b { display: block; font-size: 1.05rem; line-height: 1.2; }
+.pmeta small { color: var(--muted); font-size: .75rem; }
+.pbtn { flex: 1; max-width: 10.5rem; text-align: center; padding: .6rem 1rem; }
+.pbtn.off { opacity: .45; border: 1px dashed rgb(var(--w) / .4); border-radius: 999px; font-size: .85rem; }
+@media (max-width: 1000px) { .pgrid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .pgrid { grid-template-columns: 1fr; } }
+
+/* Parcours : formation en texte, puis trois cartes extensibles (l'active s'ouvre, les autres restent lisibles). */
+.edu { margin-bottom: 1.25rem; }
+.edu h3 { font-size: clamp(1.4rem, 2.6vw, 2rem); font-weight: 700; }
+.edu-meta { margin: .2rem 0 0; font-weight: 500; color: var(--at); }
+.edu-detail { margin: .3rem 0 0; max-width: 62ch; color: var(--muted); }
+.slider { list-style: none; margin: 0; padding: 0; display: flex; gap: .75rem; height: clamp(14rem, 40vh, 18rem); }
+.slide { --c: rgb(var(--gl) / .7); position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; border-radius: 22px; border: 1px solid var(--line); background: linear-gradient(165deg, var(--c), var(--card) 88%); transition: flex .6s cubic-bezier(.05, .61, .41, .95); }
+.slide:nth-child(2) { --c: rgb(var(--gl2) / .5); }
+.slide:nth-child(3) { --c: rgb(var(--gl) / .45); }
+.slide.active { flex: 2.6; }
+.slide-rail { all: unset; box-sizing: border-box; position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; gap: .75rem; padding: 1.1rem 1.2rem; cursor: pointer; transition: opacity .25s; }
+.slide-rail:focus-visible { outline: 2px solid var(--pink); outline-offset: -3px; border-radius: 22px; }
+.slide.active .slide-rail { opacity: 0; pointer-events: none; }
+.slide-ico { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--tile); color: var(--ink); flex: none; }
+.slide-meta { display: flex; flex-direction: column; gap: .25rem; }
+.slide-date { font-size: .8rem; font-weight: 600; color: var(--at); }
+.slide-title { font-size: 1.05rem; font-weight: 600; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.slide-sub { font-size: .8rem; color: var(--muted); }
+.slide-open { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 1.2rem; padding: 1.3rem 1.5rem; opacity: 0; transform: translateY(10px); transition: opacity .3s, transform .3s; pointer-events: none; }
+.slide.active .slide-open { opacity: 1; transform: none; transition-delay: .25s; pointer-events: auto; }
+.slide-text { min-width: 0; }
+.slide-open h3 { margin: .3rem 0 .5rem; font-size: clamp(1.2rem, 2.2vw, 1.7rem); font-weight: 700; line-height: 1.1; }
+.slide-open p { margin: 0 0 .6rem; max-width: 40ch; font-size: .9rem; line-height: 1.5; color: var(--muted); }
+.slide-open .idx { color: var(--at); }
+.slide-link { display: inline-block; font-weight: 600; text-underline-offset: .2em; }
+.slide-doc { flex: none; align-self: stretch; display: block; width: clamp(8rem, 14vw, 11rem); border-radius: 12px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 10px 30px rgb(0 0 0 / .25); transition: transform .3s; }
+.slide-doc:hover { transform: translateY(-4px) scale(1.03); }
+.slide-doc img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+@media (max-width: 760px) {
+  .slider { flex-direction: column; height: auto; }
+  .slide { flex: none; height: 7rem; transition: height .5s cubic-bezier(.05, .61, .41, .95); }
+  .slide.active { height: 16rem; }
+  .slide-rail { flex-direction: row; align-items: center; }
+  .slide-doc { width: 6rem; }
+}
+
+/* Expérience : cartes façon post (marque en haut, gros titre, lien en bas, forme décorative). */
+
+
+/* Expérience : cartes portrait façon carrousel, en alternance neutre / accentuée. */
+.xgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: .75rem; }
+.xc { --xc-bg: var(--card); --xc-fg: var(--fg); --xc-muted: var(--muted); --xc-line: var(--line); --xc-box: rgb(var(--w) / .07); display: flex; flex-direction: column; gap: .7rem; min-height: 19rem; padding: 1.1rem 1.25rem; border-radius: 18px; border: 1px solid var(--line); background: var(--xc-bg); color: var(--xc-fg); box-shadow: 0 14px 34px rgb(var(--w) / .06); }
+.xc.alt { --xc-bg: color-mix(in srgb, var(--violet) 55%, #000); --xc-fg: #fff; --xc-muted: rgb(255 255 255 / .75); --xc-line: rgb(255 255 255 / .3); --xc-box: rgb(255 255 255 / .12); border-color: transparent; }
+:root[data-theme="light"] .xc.alt { --xc-bg: var(--plum); }
+.xc-top { display: flex; align-items: center; gap: .6rem; font-size: .85rem; font-weight: 600; }
+.xc-line { flex: 1; height: 1px; background: var(--xc-line); }
+.xc-ico { display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 6px; background: var(--xc-box); }
+.xc-count { font-size: .75rem; letter-spacing: .08em; color: var(--xc-muted); }
+.xc h3 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight: 700; line-height: 1.05; }
+.xc-text { margin: 0; font-size: .9rem; line-height: 1.45; color: var(--xc-muted); }
+.xc-hl { padding: .7rem .9rem; border-radius: 10px; background: var(--xc-box); }
+.xc-hl small { display: block; margin-bottom: .2rem; font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; color: var(--xc-muted); }
+.xc-hl strong { font-size: .92rem; font-weight: 600; line-height: 1.35; }
+.xc-points { grid-column: auto; margin: 0; padding: .2rem 0 0; font-size: .85rem; max-height: 9rem; overflow: auto; }
+.xc-foot { margin-top: auto; display: flex; flex-direction: column; gap: .6rem; }
+.xc .tags { grid-column: auto; gap: .35rem; }
+.xc .tech { width: 1.7rem; min-width: 1.7rem; height: 1.7rem; padding: .2rem; border-radius: 8px; }
+.xc .tech img { width: 15px; height: 15px; }
+.xc .tech.txt { width: auto; padding-inline: .5rem; font-size: .65rem; }
+.xc-more { all: unset; cursor: pointer; font-size: .85rem; font-weight: 600; align-self: flex-start; }
+.xc-more:hover { text-decoration: underline; text-underline-offset: .25em; }
+.xc-more:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; border-radius: 6px; }
+@media (max-width: 1000px) { .xgrid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .xgrid { grid-template-columns: 1fr; } .xc { min-height: 0; } }
+.xc { min-height: 0; gap: .55rem; padding: 1rem 1.2rem; }
+.xc h3 { font-size: clamp(1.5rem, 2.3vw, 2rem); }
+
+/* Expérience : le contenu glisse vers les détails ; petite animation d'entrée, de survol et d'icône. */
+.xc-slider { overflow: hidden; min-height: 0; }
+.xc-slider.grow { flex: 1; }
+.xc-pane > .xc-text { margin-bottom: .6rem; }
+.xc-pane > .xc-top { margin-bottom: .55rem; }
+.xc-track { display: flex; width: 200%; height: 100%; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+.xc-slider.open .xc-track { transform: translateX(-50%); }
+.xc-pane { flex: 0 0 50%; min-width: 0; padding-right: .5rem; }
+.xc-points { max-height: 9.5rem; }
+.xc { transition: transform .3s, box-shadow .3s; }
+.xc:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgb(var(--w) / .12); }
+.xc-ico { animation: xc-bob 3.2s ease-in-out infinite; }
+.xc:nth-child(2) .xc-ico { animation-delay: -1s; }
+.xc:nth-child(3) .xc-ico { animation-delay: -2s; }
+@keyframes xc-bob { 50% { transform: translateY(-3px) rotate(-6deg); } }
+@supports (animation-timeline: view()) {
+  .xc { animation: xc-in linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+  @keyframes xc-in { from { opacity: 0; transform: translateY(26px) scale(.97); } }
+}
+
+/* Expérience : pas de barre de défilement dans les cartes — la carte s'agrandit selon le contenu affiché. */
+.xc-points, .xc-points.points { max-height: none; overflow: visible; font-size: .83rem; line-height: 1.4; }
+.xc-slider:not(.open) .xc-pane:nth-child(2), .xc-slider.open .xc-pane:nth-child(1) { height: 0; overflow: hidden; padding-block: 0; }
+.xc-track { height: auto; align-items: flex-start; }
+
+
+/* Expérience, ergonomie : hauteur stable à l'ouverture, bouton plus facile à viser, survol seulement sur appareils à souris. */
+.xc-slider.grow { min-height: 13.4rem; }
+.xc-more { display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0 1rem; border: 1px solid var(--xc-line); border-radius: 999px; transition: background .2s, color .2s; }
+.xc-more:hover { text-decoration: none; background: var(--xc-fg); color: var(--xc-bg); }
+.xc:hover { transform: none; box-shadow: 0 14px 34px rgb(var(--w) / .06); }
+@media (hover: hover) { .xc:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgb(var(--w) / .12); } }
+.xc-foot { gap: .5rem; }
+/* Technologies : elles glissent avec le reste, chaque icône avec un léger décalage. */
+.xc-foot .xc-pane .tech { transition: transform .5s cubic-bezier(.2, .7, .2, 1) calc(var(--n, 0) * 40ms); }
+.xc-foot .xc-slider.open .xc-pane:first-child .tech { transform: translateX(-1.2rem); }
+.xc-foot .xc-slider:not(.open) .xc-pane:last-child .tech { transform: translateX(1.2rem); }
+.xc-foot .xc-slider { min-height: 3.75rem; }
+.xc-foot .xc-slider:not(.open) .xc-pane:last-child .tech { transform: none; }

@@ -122,63 +122,120 @@ const Tags = ({ items }: { items: string[] }) => (
   <ul className="tags" aria-label="Technologies">{items.map((t) => <Tech key={t} name={t} />)}</ul>
 )
 
+type Slide = { id: string; icon: React.ReactNode; title: string; date: React.ReactNode; sub: string; detail: React.ReactNode; href?: string; image?: string }
+
+const SLIDE_ICONS = {
+  edu: <><path d="M2 9l10-5 10 5-10 5z" /><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5" /></>,
+  defense: <><rect x="3" y="4" width="18" height="12" rx="2" /><path d="M8 20h8M12 16v4" /></>,
+  cert: <><circle cx="12" cy="9" r="5" /><path d="M8.5 13.5L7 21l5-3 5 3-1.5-7.5" /></>,
+  flag: <path d="M5 21V4M5 4h11l-2 4 2 4H5" />,
+}
+
+// Cartes extensibles : la carte active s'ouvre (détail + aperçu du document), les autres restent lisibles.
+function Slider({ slides }: { slides: Slide[] }) {
+  const [active, setActive] = useState(0)
+  return (
+    <ul className="slider">
+      {slides.map((s, i) => (
+        <li key={s.id} className={`slide${active === i ? ' active' : ''}`} onMouseEnter={() => setActive(i)}>
+          <button className="slide-rail" aria-expanded={active === i} onClick={() => setActive(i)} onFocus={() => setActive(i)}>
+            <span className="slide-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{s.icon}</svg></span>
+            <span className="slide-meta">
+              <span className="slide-date">{s.date}</span>
+              <span className="slide-title">{s.title}</span>
+              <span className="slide-sub">{s.sub}</span>
+            </span>
+          </button>
+          <div className="slide-open" inert={active !== i}>
+            <div className="slide-text">
+              <span className="idx">{s.sub} · {s.date}</span>
+              <h3>{s.title}</h3>
+              <p>{s.detail}</p>
+              {s.href && <a className="slide-link" href={s.href} target="_blank" rel="noreferrer">View document →</a>}
+            </div>
+            {s.image && (
+              <a className="slide-doc" href={s.href ?? s.image} target="_blank" rel="noreferrer" aria-label={`Open the document: ${s.title}`}>
+                <img src={s.image} alt={`Preview of ${s.title}`} loading="lazy" />
+              </a>
+            )}
+          </div>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 export function About() {
   const { education, defense, certifications } = useContent()
+  const slides: Slide[] = [
+    { id: 'defense', icon: SLIDE_ICONS.defense, title: defense.title, date: defense.date, sub: 'Defense', detail: <Ph>{defense.detail}</Ph> },
+    ...certifications.map((c, i) => ({
+      id: `cert${i}`, icon: /pico|ctf/i.test(c.issuer + c.title) ? SLIDE_ICONS.flag : SLIDE_ICONS.cert, title: c.title, date: <Ph>{c.date}</Ph>,
+      sub: c.issuer, detail: <Ph>{c.detail}</Ph>, href: safeHref(c.href), image: safeHref(c.image),
+    })),
+  ]
   return (
     <Band id="about" tone="band-magenta" title={<>My <span className="hl">journey</span></>}>
-      {education.map((e) => (
-        <div key={e.title} className="formation">
-          <div>
-            <h3>{e.title}</h3>
-            <span className="idx">Education</span>
-          </div>
-          <div className="formation-meta">
-            <p>{e.place}</p>
-            <p><Ph>{e.period}</Ph></p>
-          </div>
+      {education.map((e, i) => (
+        <div key={i} className="edu">
+          <h3>{e.title}</h3>
+          <p className="edu-meta">{e.place} · <Ph>{e.period}</Ph></p>
+          {e.detail && <p className="edu-detail">{e.detail}</p>}
         </div>
       ))}
-      <div className="certs">
-        <details className="card">
-          <summary><h4>{defense.title}</h4><span className="idx">{defense.date}</span></summary>
-          <p className="small"><Ph>{defense.detail}</Ph></p>
-        </details>
-        {certifications.map((c) => (
-          <details key={c.title} className="card">
-            <summary><h4>{c.title}</h4><span className="idx">{c.issuer} · <Ph>{c.date}</Ph></span></summary>
-            <p className="small"><Ph>{c.detail}</Ph></p>
-            {safeHref(c.href) ? <a href={safeHref(c.href)}>View document</a> : <p className="small"><Ph>[document link or PDF]</Ph></p>}
-          </details>
-        ))}
-      </div>
+      <Slider slides={slides} />
     </Band>
   )
+}
+
+// Bouton de fin de carte : le lien de déploiement s'il existe, sinon le premier lien (GitHub).
+const primaryLink = (links: { label: string; href: string }[] = []) => {
+  const ok = links.filter((l) => safeHref(l.href))
+  return ok.find((l) => /demo|live|deploy/i.test(l.label)) ?? ok[0]
 }
 
 export function Projects() {
   const { projects } = useContent()
   const [all, setAll] = useState(false)
-  const shown = all ? projects : projects.slice(0, 4)
+  const shown = all ? projects : projects.slice(0, 3)
   return (
     <Band id="projects" tone="band-indigo" title={<>My <span className="hl">projects</span> <small>academic · HEI</small></>}>
-      <div className="tiles">
-        {shown.map((p) => (
-          <details key={p.id} className="card">
-            <summary>
-              <h4>{p.name}</h4>
-              <p className="small">{p.summary}</p>
-              <span className="idx"><Ph>{p.kind}</Ph></span>
+      <div className="pgrid">
+        {shown.map((p, i) => {
+          const main = primaryLink(p.links)
+          const links = (p.links ?? []).filter((l) => safeHref(l.href))
+          return (
+            <article key={p.id} className="pcard">
+              <header>
+                <span className="pmark" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <div>
+                  <h4>{p.name}</h4>
+                  <p>{p.summary}</p>
+                </div>
+              </header>
               <Tags items={p.stack} />
-            </summary>
-            <dl className="p-details">
-              <div><dt title="Goal"><DetailIcon d={DETAIL_ICONS.goal} label="Goal" /></dt><dd>{p.goal}</dd></div>
-              <div><dt title="My role"><DetailIcon d={DETAIL_ICONS.role} label="My role" /></dt><dd><Ph>{p.role}</Ph></dd></div>
-              <div><dt title="Duration"><DetailIcon d={DETAIL_ICONS.duration} label="Duration" /></dt><dd>{p.duration}</dd></div>
-            </dl>
-          </details>
-        ))}
+              <details>
+                <summary>+ details</summary>
+                <dl className="p-details">
+                  <div><dt title="Goal"><DetailIcon d={DETAIL_ICONS.goal} label="Goal" /></dt><dd>{p.goal}</dd></div>
+                  <div><dt title="My role"><DetailIcon d={DETAIL_ICONS.role} label="My role" /></dt><dd><Ph>{p.role}</Ph></dd></div>
+                  <div><dt title="Duration"><DetailIcon d={DETAIL_ICONS.duration} label="Duration" /></dt><dd>{p.duration}</dd></div>
+                  {links.length > 1 && (
+                    <div><dt title="Links"><DetailIcon d={DETAIL_ICONS.links} label="Links" /></dt><dd className="p-links">{links.map((l) => <a key={l.label} href={safeHref(l.href)} target="_blank" rel="noreferrer">{l.label} ↗</a>)}</dd></div>
+                  )}
+                </dl>
+              </details>
+              <div className="pfoot">
+                <div className="pmeta"><b><Ph>{p.kind}</Ph></b><small>Academic project</small></div>
+                {main
+                  ? <a className="btn pbtn" href={safeHref(main.href)} target="_blank" rel="noreferrer">{main.label} ↗</a>
+                  : <span className="pbtn off">No link yet</span>}
+              </div>
+            </article>
+          )
+        })}
       </div>
-      {projects.length > 4 && (
+      {projects.length > 3 && (
         <button className="btn btn-ghost more" aria-expanded={all} onClick={() => setAll(!all)}>{all ? 'See less' : 'See more'}</button>
       )}
     </Band>
@@ -189,38 +246,59 @@ const DETAIL_ICONS = {
   goal: <><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="4.5" /><circle cx="12" cy="12" r=".8" /></>,
   role: <><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" /></>,
   duration: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>,
+  links: <><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1" /><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1" /></>,
 }
 const DetailIcon = ({ d, label }: { d: React.ReactNode; label: string }) => (
   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" role="img" aria-label={label}>{d}</svg>
 )
 
-const AppIcon = ({ index }: { index: number }) => (
-  <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+const AppIcon = ({ index, size = 30 }: { index: number; size?: number }) => (
+  <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     {index % 2 === 0
       ? <><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M9 7V5a1 1 0 011-1h4a1 1 0 011 1v2M3 13h18" /></>
       : <><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z" /><path d="M9 12l2 2 4-4" /></>}
   </svg>
 )
 
+// Cartes portrait façon carrousel : marque + icône en haut, compteur, gros titre, texte, encadré « fait marquant », technologies en pied.
 export function Experience() {
   const e = useContent().experience
+  const [open, setOpen] = useState<number | null>(null)
   return (
     <Band id="experience" tone="band-ivory" title={<>My <span className="hl">experience</span></>}>
       <p className="meta">{e.company} · {e.type} · <Ph>{e.period}</Ph></p>
       <p className="lede">{e.note}</p>
-      <div className="apps">
+      <div className="xgrid">
         {e.apps.map((a, i) => (
-          <article key={a.name} className="long">
-            <div className="app-icon"><AppIcon index={i} /></div>
-            <div className="long-body">
-              <h3>{a.name}</h3>
-              <p>{a.intro}</p>
-              <details>
-                <summary>See details</summary>
-                <ul className="points">{a.points.map((x) => <li key={x}>{x}</li>)}</ul>
-              </details>
+          <article key={a.name} className={`xc${i % 2 ? ' alt' : ''}`} onKeyDown={(ev) => ev.key === 'Escape' && open === i && setOpen(null)}>
+            <header className="xc-top">
+              <span className="xc-brand">{e.company}</span>
+              <span className="xc-line" aria-hidden="true" />
+              <span className="xc-ico"><AppIcon index={i} size={16} /></span>
+            </header>
+            {/* Fixes : ligne du haut, numéro et nom. La description, l'encadré et les technologies glissent vers les détails (les technologies n'y reviennent pas). */}
+            <span className="xc-count">{String(i + 1).padStart(2, '0')} / {String(e.apps.length).padStart(2, '0')}</span>
+            <h3>{a.name}</h3>
+            <div className={`xc-slider grow${open === i ? ' open' : ''}`}>
+              <div className="xc-track">
+                <div className="xc-pane" inert={open === i}>
+                  <p className="xc-text">{a.intro}</p>
+                  {a.highlight && <div className="xc-hl"><small>Key fact</small><strong>{a.highlight}</strong></div>}
+                </div>
+                <div className="xc-pane" inert={open !== i}>
+                  <ul className="points xc-points">{a.points.map((x) => <li key={x}>{x}</li>)}</ul>
+                </div>
+              </div>
             </div>
-            <Tags items={a.stack} />
+            <div className="xc-foot">
+              <div className={`xc-slider${open === i ? ' open' : ''}`}>
+                <div className="xc-track">
+                  <div className="xc-pane" inert={open === i}><Tags items={a.stack} /></div>
+                  <div className="xc-pane" inert aria-hidden="true" />
+                </div>
+              </div>
+              <button className="xc-more" aria-expanded={open === i} onClick={() => setOpen(open === i ? null : i)}>{open === i ? '← Back' : 'See details →'}</button>
+            </div>
           </article>
         ))}
       </div>

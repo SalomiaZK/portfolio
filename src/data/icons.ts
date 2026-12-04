@@ -16,5 +16,7 @@ export const iconUrl = (name: string) =>
   extra[name] ?? (slugs[name] && `https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/${slugs[name]}/${slugs[name]}-original.svg`)
 
 const contactSlugs: Record<string, string> = { GitHub: 'github/github-original', LinkedIn: 'linkedin/linkedin-plain' }
+const simple = (n: string) => `https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/${n}.svg`
+const contactUrls: Record<string, string> = { Facebook: simple('facebook'), Instagram: simple('instagram') }
 export const contactIcon = (label: string) =>
-  contactSlugs[label] && `https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/${contactSlugs[label]}.svg`
+  contactUrls[label] ?? (contactSlugs[label] && `https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/${contactSlugs[label]}.svg`)

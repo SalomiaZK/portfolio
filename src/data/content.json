@@ -1,6 +1,6 @@
 {
   "profile": {
-    "name": "[First Last]",
+    "name": "Salomia Razakarivony",
     "role": "Software Developer",
     "photo": "/images/profile.png",
     "cv": "/cv.pdf"
@@ -20,6 +20,16 @@
       "label": "LinkedIn",
       "value": "Salomia Razakarivony",
       "href": "https://www.linkedin.com/in/salomia-razakarivony-776005350/"
+    },
+    {
+      "label": "Facebook",
+      "value": "facebook.com/salomia.razakarivony",
+      "href": "https://web.facebook.com/salomia.razakarivony"
+    },
+    {
+      "label": "Instagram",
+      "value": "@salomiazk",
+      "href": "https://www.instagram.com/salomiazk/"
     }
   ],
   "education": [
@@ -27,44 +37,46 @@
       "title": "Bachelor's degree in computer science",
       "place": "Haute École d'Informatique (HEI), Madagascar",
       "period": "2023 – 2026",
-      "detail": "Academic projects as a team, in pairs and solo (see Projects). Final-year project defended in November 2026."
+      "detail": "Track: Software Ecosystem (Écosystème Logiciel). Academic projects as a team, in pairs and solo (see Projects), then a nine-month work-study at Numer. Final-year report defended in November 2026."
     }
   ],
   "defense": {
     "title": "Final-year project defense",
     "date": "November 2026",
-    "detail": "Haute École d'Informatique (HEI), Madagascar. Topic: maintenance and evolution of Asa, a work-management tool: payslip generation, automatic reminders and contract management."
+    "detail": "Haute École d'Informatique (HEI), Madagascar. Professional-experience report. Topic: maintenance and evolution of Asa, a work-management tool: payslip generation, automatic reminders and contract management."
   },
   "certifications": [
     {
       "title": "End-of-training certificate",
       "issuer": "Orange",
-      "detail": "[Training title]",
-      "date": "[Date]",
-      "href": ""
+      "detail": "Cybersecurity, Orange Digital Center Madagascar.",
+      "date": "8–12 September 2025",
+      "href": "/images/orange-attestation.jpg",
+      "image": "/images/orange-attestation.jpg"
     },
     {
-      "title": "picoCTF 2026 certificate",
-      "issuer": "picoCTF",
-      "detail": "[Specify: participation, categories, ranking… only what is on the certificate]",
-      "date": "2026",
-      "href": ""
+      "title": "primeCTF-Africa 2026 certificate",
+      "issuer": "CyLab Security Academy · Upanzi Network",
+      "detail": "Certificate of Achievement: First Runners Up on the Madagascar-only leaderboard, as part of the CodeV Team.",
+      "date": "10 June 2026",
+      "href": "https://drive.google.com/file/d/1Znvrgg4tR-iRJLbCwiSifKCT7LLwKClA/view?usp=drive_link",
+      "image": "/images/primectf-africa-2026.png"
     }
   ],
   "experience": {
     "company": "Numer",
     "type": "Work-study (alternance)",
-    "period": "February – October 2026",
-    "note": "I contributed to the development and maintenance of these applications within a team; I did not design them alone.",
+    "period": "February – October 2026 (9 months)",
+    "note": "Nine-month work-study as a back-end developer (IT service provider), 22 h/week, hybrid. I maintained three Numer applications and worked mostly on Asa, within a team; I did not design them alone.",
     "apps": [
       {
         "name": "Asa",
-        "intro": "Business application: development and maintenance.",
+        "intro": "Employee and contractor management: tracks the work done, reports on missions and computes contractor pay.",
         "points": [
-          "Java 21 / Spring Boot backend with Thymeleaf views.",
-          "PostgreSQL database hosted on Neon.",
-          "Authentication delegated to Casdoor via OAuth2.",
-          "Worked on several modules: missions, mission executions, financial plans, financial management and payroll-related features."
+          "Java 21 / Spring Boot backend with Thymeleaf views and Flyway migrations; PostgreSQL on Neon; authentication via Casdoor (OAuth2).",
+          "Payslip generation (social contributions, IRSA, credits, leave): delivered in 33 days; tax calculation corrected after a gap found in production.",
+          "Automatic emails and clock-in reminders; contract and time-tracking features.",
+          "Missions page: load time cut from 2 min 40 s to 10 s."
         ],
         "stack": [
           "Java 21",
@@ -72,28 +84,50 @@
           "Thymeleaf",
           "PostgreSQL",
           "Neon",
+          "Flyway",
           "Casdoor",
           "OAuth2",
           "Gradle",
-          "Git"
-        ]
+          "Git",
+          "Poja"
+        ],
+        "highlight": "Payslip generation delivered in 33 days; missions page cut from 2 min 40 s to 10 s."
       },
       {
         "name": "Vola",
-        "intro": "Spring Boot application focused on security and integration.",
+        "intro": "Mobile-money payment verification (currently Orange Money), used by three applications.",
         "points": [
-          "Implemented and configured security mechanisms with Spring Security.",
+          "Security mechanisms implemented and configured with Spring Security.",
           "API Key authentication.",
           "Login and Payments endpoints.",
-          "Integration with AWS API Gateway and AWS Lambda."
+          "Integration with AWS API Gateway and AWS Lambda.",
+          "Same base as the other apps: Spring Boot, Thymeleaf, Flyway, deployed with Poja."
         ],
         "stack": [
           "Spring Boot",
           "Spring Security",
           "API Key",
           "AWS API Gateway",
-          "AWS Lambda"
-        ]
+          "AWS Lambda",
+          "Flyway",
+          "Poja"
+        ],
+        "highlight": "Used by three applications to verify mobile-money payments."
+      },
+      {
+        "name": "Tsinjo",
+        "intro": "Solidarity fund for the HEI community: donations and transparent management of the funds collected.",
+        "points": [
+          "Maintenance of the application.",
+          "Spring Boot, Thymeleaf and Flyway, deployed with Poja."
+        ],
+        "stack": [
+          "Spring Boot",
+          "Thymeleaf",
+          "Flyway",
+          "Poja"
+        ],
+        "highlight": "Transparent management of the funds collected for the HEI community."
       }
     ]
   },
@@ -111,6 +145,16 @@
         "React Admin",
         "Prisma",
         "PostgreSQL"
+      ],
+      "links": [
+        {
+          "label": "Live demo",
+          "href": "https://tapakila-app.vercel.app/"
+        },
+        {
+          "label": "Code",
+          "href": "https://github.com/SalomiaZK/Tapakila-NextJS-App"
+        }
       ]
     },
     {
@@ -125,6 +169,12 @@
         "Java",
         "Spring Boot",
         "PostgreSQL"
+      ],
+      "links": [
+        {
+          "label": "Code",
+          "href": "https://github.com/SalomiaZK/Siege_Restaurant_management"
+        }
       ]
     },
     {
@@ -138,7 +188,8 @@
       "stack": [
         "Java",
         "Spring Boot"
-      ]
+      ],
+      "links": []
     },
     {
       "id": "patrimoine",
@@ -153,19 +204,35 @@
         "TypeScript",
         "Express.js",
         "JSON Database"
+      ],
+      "links": [
+        {
+          "label": "Code (UI)",
+          "href": "https://github.com/SalomiaZK/Patrimoine_eco_ui"
+        },
+        {
+          "label": "Code (API)",
+          "href": "https://github.com/SalomiaZK/Patrimoine_back"
+        }
       ]
     },
     {
       "id": "weather",
       "name": "Weather Dashboard",
-      "kind": "[Solo or team?]",
-      "duration": "≈ 3 weeks",
+      "kind": "Solo",
+      "duration": "≈ 1 month",
       "summary": "Weather data dashboard.",
       "goal": "Analyse and visualise weather data in a React dashboard fed by Python.",
-      "role": "[Specify your part: Python analysis, React interface?]",
+      "role": "Designed and developed alone.",
       "stack": [
         "React.js",
         "Python"
+      ],
+      "links": [
+        {
+          "label": "Code",
+          "href": "https://github.com/SalomiaZK/Donn-e2-Chart"
+        }
       ]
     }
   ],
