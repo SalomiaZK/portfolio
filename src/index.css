@@ -6,17 +6,15 @@
   --at: var(--lime); --hl-end: var(--lime); --gl: 155 48 255; --gl2: 198 255 51; --star: #fff; --glow: .55; --icon-filter: brightness(0) invert(1);
   --font: 'Outfit', system-ui, sans-serif;
 }
-/* Light mode : blanc / noir, violet pour le texte d'accent, lime pour les boutons. */
-/* Light mode : palette Creme / Sand / Dusty Pink / Burgundy. */
+/* Light mode : le pendant du mode sombre (blanc, violet, lime). */
 :root[data-theme="light"] {
-  --plum: #5B1540; --bg: #F6EAEA; --fg: #5B1540; --ink: #5B1540; --tile: #FDF7F8;
-  --pink: #D9A3B8; --blush: #D9A3B8; --magenta: #5B1540;
-  --w: 91 21 64; --b: 247 237 236; --surface: #EBCDD6; --muted0: #7D4A62; --footer: #EBCDD6;
-  --pop: #B422C9; --pop-dk: #9A1BB0; --pop-lt: #D043E8; --at: var(--pop); --hl-end: var(--pop); --gl: 217 163 184; --gl2: 233 205 211; --star: #D9A3B8; --glow: .4; --icon-filter: brightness(0);
+  --plum: #6A1FD0; --bg: #FCFBFF; --fg: #17122B; --ink: #17122B; --tile: #FFFFFF; --magenta: var(--violet);
+  --w: 23 18 43; --b: 252 251 255; --surface: #FFFFFF; --muted0: #5F5977; --footer: #F4F1FD;
+  --at: #6D28D9; --hl-end: #6D28D9; --gl: 155 48 255; --gl2: 198 255 51; --star: #7D39EB; --glow: .22; --icon-filter: brightness(0);
 }
 /* Blocs colorés de la mise en page (mêmes couleurs de thème). */
 :root { --fill: color-mix(in srgb, var(--violet) 55%, #000); --fill-fg: #fff; --fill2: var(--lime); --fill2-fg: #000; --card: var(--surface); --line: rgb(var(--w) / .12); --muted: var(--muted0); }
-:root[data-theme="light"] { --fill: var(--plum); --fill-fg: #F6EAEA; --fill2: #D9A3B8; --fill2-fg: #5B1540; --line: rgb(176 141 87 / .55); }
+:root[data-theme="light"] { --fill: #6D28D9; --fill-fg: #fff; --fill2: var(--lime); --fill2-fg: #17122B; --line: rgb(76 29 149 / .13); }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; font-size: 15px; }
@@ -34,7 +32,6 @@ h1, h2, h3 { margin: 0; line-height: 1.08; letter-spacing: -.02em; }
 /* Boutons en pilule */
 .btn { display: inline-block; text-decoration: none; padding: .7rem 1.6rem; border-radius: 999px; background: var(--lime); color: #000; font-weight: 600; transition: transform .2s, box-shadow .2s; }
 .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgb(var(--gl) / .4); }
-:root[data-theme="light"] .btn { background: linear-gradient(135deg, var(--pop-dk), var(--pop-lt)); color: #fff; }
 .btn-soft, :root[data-theme="light"] .btn-soft { background: var(--fill); color: var(--fill-fg); font-size: .9rem; font-weight: 500; }
 
 /* Barre : marque, menu en pilule centré, bouton de thème ; fond transparent */
@@ -72,11 +69,9 @@ h1, h2, h3 { margin: 0; line-height: 1.08; letter-spacing: -.02em; }
 .stats dt { font-size: .75rem; color: var(--muted); }
 .portrait-wrap { position: relative; place-self: center; width: min(22rem, 100%); }
 .portrait { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: top; border-radius: 50%; box-shadow: 0 20px 60px rgb(var(--gl) / .3); animation: float 6s ease-in-out infinite; }
-:root[data-theme="light"] .portrait { box-shadow: 0 0 0 1.5px #B08D57, 0 20px 60px rgb(var(--gl) / .3); }
 @keyframes float { 50% { transform: translateY(-10px); } }
 .spark { position: absolute; z-index: 1; fill: var(--at); animation: twinkle 3s ease-in-out infinite; }
 .s1 { width: 28px; top: 0; left: 0; } .s2 { width: 18px; top: 45%; right: -6px; animation-delay: 1s; } .s3 { width: 14px; bottom: 8%; left: 4%; animation-delay: 2s; }
-:root[data-theme="light"] .s1, :root[data-theme="light"] .s3 { fill: #B08D57; }
 @keyframes twinkle { 0%, 100% { opacity: .2; transform: scale(.6) rotate(0); } 50% { opacity: 1; transform: scale(1) rotate(45deg); } }
 @media (max-width: 800px) { .hero-panel { grid-template-columns: 1fr; } .portrait-wrap { order: -1; width: 12rem; } .stats div { min-width: 0; } }
 
@@ -233,3 +228,7 @@ footer { margin-top: 2rem; padding-block: 2.5rem; background: var(--card); borde
   .head { margin-bottom: 1rem; }
   .tip { width: 9rem; }
 }
+
+/* Ombres douces : en clair, ce sont elles qui détachent les cartes du fond. */
+:root[data-theme="light"] :is(.show, .stats div, .topbar nav, .theme-toggle, .channels .orb-ico, .orb-ico, .step-ico) { box-shadow: 0 10px 30px rgb(76 29 149 / .09); }
+:root[data-theme="light"] .tech { box-shadow: 0 0 0 1px var(--line); }

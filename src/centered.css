@@ -1,0 +1,29 @@
+/* Mise en page centrée (accueil, titres, panneau expérience). Les couleurs viennent d'index.css ;
+   le parcours (#about) garde son design d'origine. */
+:root { --panel: #0a0a0a; }
+:root[data-theme="light"] { --panel: #F4F1FD; }
+
+/* Accueil centré avec grandes lueurs */
+.hero { position: relative; background: radial-gradient(55% 75% at 92% 8%, rgb(var(--gl) / var(--glow)), transparent 65%), radial-gradient(45% 70% at 0% 40%, rgb(var(--gl) / calc(var(--glow) * .6)), transparent 70%); }
+.hero .hero-panel { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 1rem; background: none; padding-block: 1.5rem; }
+.hero .portrait-wrap { order: -1; width: 11rem; }
+.hero .hero-card { align-items: center; }
+.hero h1 { font-weight: 400; font-size: clamp(2.4rem, 5.5vw, 4.2rem); margin: .5rem 0 1.25rem; }
+.hero .contact-icons { justify-content: center; }
+.hero .btn { display: inline-flex; align-items: center; gap: 1.5rem; padding: .45rem .45rem .45rem 2rem; }
+.hero .btn::after { content: '→'; display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: rgb(255 255 255 / .35); }
+
+/* Titres centrés, fins, sans capitales */
+.band:not(#about) .head { flex-direction: column; align-items: center; text-align: center; margin-bottom: 2rem; }
+.band:not(#about) h2 { text-transform: none; font-weight: 400; font-size: clamp(2rem, 4vw, 2.8rem); }
+.band:not(#about) .head-sub { font-size: 1rem; color: var(--muted); }
+.note { margin-inline: auto; text-align: center; }
+
+/* Expérience : panneau, cartes neutres avec un léger reflet */
+.show { border-radius: 18px; }
+#experience { background: var(--panel); border: 1px solid var(--line); border-inline: 0; border-radius: 48px; }
+#experience .show { background: radial-gradient(90% 55% at 100% 0%, rgb(var(--gl) / .16), transparent 70%), var(--surface); }
+#experience .fact { background: rgb(var(--w) / .06); }
+:root[data-theme="light"] #experience .show { background: radial-gradient(90% 55% at 100% 0%, rgb(var(--gl) / .1), transparent 70%), var(--tile); }
+
+.cover { background: radial-gradient(80% 110% at 80% 0%, rgb(var(--gl) / .5), transparent 70%), radial-gradient(70% 90% at 0% 100%, rgb(var(--gl2) / .3), transparent 70%), rgb(var(--w) / .04); }

@@ -1,6 +1,7 @@
 import { lazy, StrictMode, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
+import './centered.css'
 import App from './App.tsx'
 import { ContentProvider } from './data/useContent.tsx'
 
