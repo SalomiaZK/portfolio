@@ -23,7 +23,11 @@ export function Header() {
       { rootMargin: '-40% 0px -55% 0px' },
     )
     NAV.forEach(([id]) => { const el = document.getElementById(id); el && io.observe(el) })
-    const onScroll = () => setScrolled(window.scrollY > 40)
+    const onScroll = () => {
+      setScrolled(window.scrollY > 40)
+      // La dernière section est courte : en bas de page, l'observateur ne l'atteint pas.
+      if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) setActive('contact')
+    }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => { io.disconnect(); window.removeEventListener('scroll', onScroll) }
@@ -198,7 +202,7 @@ export function Stack() {
   const { stack } = useContent()
   let k = 0
   return (
-    <Band id="stack" title={<>My <span className="hl">stack</span></>} sub="Hover a bubble to see where I used it."
+    <Band id="stack" title={<>My <span className="hl">stack</span></>} sub="Hover or tap a bubble to see where I used it."
       action={<a className="btn btn-soft" href="#projects">See projects</a>}>
       <div className="galaxy">
         {stack.map((g) => (

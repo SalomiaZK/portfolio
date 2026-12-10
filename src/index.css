@@ -71,7 +71,7 @@ h1, h2, h3 { margin: 0; line-height: 1.08; letter-spacing: -.02em; }
 .stats dd { margin: 0; font-size: 1.7rem; font-weight: 700; line-height: 1; color: var(--at); }
 .stats dt { font-size: .75rem; color: var(--muted); }
 .portrait-wrap { position: relative; place-self: center; width: min(22rem, 100%); }
-.portrait { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; object-position: top; border-radius: 50%; box-shadow: 0 20px 60px rgb(var(--gl) / .3); animation: float 6s ease-in-out infinite; }
+.portrait { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: top; border-radius: 50%; box-shadow: 0 20px 60px rgb(var(--gl) / .3); animation: float 6s ease-in-out infinite; }
 :root[data-theme="light"] .portrait { box-shadow: 0 0 0 1.5px #B08D57, 0 20px 60px rgb(var(--gl) / .3); }
 @keyframes float { 50% { transform: translateY(-10px); } }
 .spark { position: absolute; z-index: 1; fill: var(--at); animation: twinkle 3s ease-in-out infinite; }
@@ -99,8 +99,8 @@ h2 { font-size: clamp(1.6rem, 3.2vw, 2.3rem); font-weight: 700; text-transform: 
 .orb-ico { display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: 50%; background: var(--tile); color: var(--ink); box-shadow: 0 0 0 1px var(--line), 0 8px 24px rgb(var(--gl) / .35); transition: transform .25s; }
 .orb:hover .orb-ico, .orb:focus .orb-ico { transform: scale(1.12); }
 .orb-name { font-size: .78rem; color: var(--muted); }
-.tip { position: absolute; top: calc(100% + .3rem); left: 50%; translate: -50% 0; width: 11rem; padding: .5rem .7rem; border-radius: 12px; background: var(--fill); color: var(--fill-fg); font-size: .75rem; line-height: 1.4; opacity: 0; pointer-events: none; transition: opacity .2s; }
-.orb:hover .tip, .orb:focus .tip { opacity: 1; }
+.tip { display: none; position: absolute; top: calc(100% + .3rem); left: 50%; translate: -50% 0; width: 11rem; padding: .5rem .7rem; border-radius: 12px; background: var(--fill); color: var(--fill-fg); font-size: .75rem; line-height: 1.4; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.orb:hover .tip, .orb:focus .tip { display: block; opacity: 1; }
 @keyframes bob { 50% { transform: translateY(-8px); } }
 
 /* Cartes : surfaces neutres, la couleur reste dans les touches */
@@ -216,3 +216,20 @@ footer { margin-top: 2rem; padding-block: 2.5rem; background: var(--card); borde
 .a-file { display: inline-block; justify-self: start; font-size: .85rem; }
 .a-err { color: #ff6b6b; margin: .25rem 0 0; }
 .a-loading { padding-top: 20vh; text-align: center; }
+
+/* Pied de page : le nom reste une pastille */
+.foot .logo { text-decoration: none; font-weight: 600; padding: .35rem 1rem; border-radius: 999px; background: var(--fill2); color: var(--fill2-fg); white-space: nowrap; justify-self: start; }
+#stack { overflow-x: clip; }
+
+/* Téléphone : le menu passe en barre en bas, toutes les rubriques visibles */
+@media (max-width: 560px) {
+  .topbar { grid-template-columns: 1fr auto; }
+  .topbar nav { position: fixed; bottom: .6rem; left: .5rem; right: .5rem; overflow: visible; padding: .3rem; }
+  .topbar ul { justify-content: space-between; gap: 0; }
+  .topbar nav a { padding: .45rem .4rem; font-size: .74rem; }
+  .theme-toggle { grid-column: 2; }
+  footer { padding-bottom: 5.5rem; }
+  .band { padding-block: 2.25rem; }
+  .head { margin-bottom: 1rem; }
+  .tip { width: 9rem; }
+}
