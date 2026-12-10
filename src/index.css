@@ -8,8 +8,8 @@
 }
 /* Light mode : le pendant du mode sombre (blanc, violet, lime). */
 :root[data-theme="light"] {
-  --plum: #6A1FD0; --bg: #FCFBFF; --fg: #17122B; --ink: #17122B; --tile: #FFFFFF; --magenta: var(--violet);
-  --w: 23 18 43; --b: 252 251 255; --surface: #FFFFFF; --muted0: #5F5977; --footer: #F4F1FD;
+  --plum: #6A1FD0; --bg: #F1EEFA; --fg: #17122B; --ink: #17122B; --tile: #FFFFFF; --magenta: var(--violet);
+  --w: 23 18 43; --b: 241 238 250; --surface: #FFFFFF; --muted0: #5F5977; --footer: #E9E4F7;
   --at: #6D28D9; --hl-end: #6D28D9; --gl: 155 48 255; --gl2: 198 255 51; --star: #7D39EB; --glow: .22; --icon-filter: brightness(0);
 }
 /* Blocs colorés de la mise en page (mêmes couleurs de thème). */
@@ -232,3 +232,4 @@ footer { margin-top: 2rem; padding-block: 2.5rem; background: var(--card); borde
 /* Ombres douces : en clair, ce sont elles qui détachent les cartes du fond. */
 :root[data-theme="light"] :is(.show, .stats div, .topbar nav, .theme-toggle, .channels .orb-ico, .orb-ico, .step-ico) { box-shadow: 0 10px 30px rgb(76 29 149 / .09); }
 :root[data-theme="light"] .tech { box-shadow: 0 0 0 1px var(--line); }
+:root[data-theme="light"] footer { background: #E6E0F7; }

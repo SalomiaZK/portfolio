@@ -1,7 +1,7 @@
 /* Mise en page centrée (accueil, titres, panneau expérience). Les couleurs viennent d'index.css ;
    le parcours (#about) garde son design d'origine. */
 :root { --panel: #0a0a0a; }
-:root[data-theme="light"] { --panel: #F4F1FD; }
+:root[data-theme="light"] { --panel: #E6E0F7; }
 
 /* Accueil centré avec grandes lueurs */
 .hero { position: relative; background: radial-gradient(55% 75% at 92% 8%, rgb(var(--gl) / var(--glow)), transparent 65%), radial-gradient(45% 70% at 0% 40%, rgb(var(--gl) / calc(var(--glow) * .6)), transparent 70%); }
