@@ -1,4 +1,4 @@
-import { About, Contact, Experience, Header, Hero, Projects, Stack } from './components/Sections'
+import { About, Contact, Experience, Footer, Header, Hero, Projects, Stack } from './components/Sections'
 
 export default function App() {
   return (
@@ -13,7 +13,7 @@ export default function App() {
         <Projects />
         <Contact />
       </main>
-      <footer>© {new Date().getFullYear()} · Built with React and TypeScript</footer>
+      <Footer />
     </>
   )
 }

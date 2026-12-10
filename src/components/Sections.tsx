@@ -30,7 +30,10 @@ export function Header() {
   }, [])
   return (
     <header className={`topbar${scrolled ? ' scrolled' : ''}`}>
-      <a href="#top" className="logo"><Ph>{profile.name}</Ph></a>
+      <a href="#top" className="brand" aria-label={`${profile.name}, back to top`}>
+        <span className="initials" aria-hidden="true">{profile.name.split(/\s+/).map((w) => w[0]).slice(0, 2).join('')}</span>
+        <span className="brand-name"><Ph>{profile.name.split(' ')[0]}</Ph></span>
+      </a>
       <nav aria-label="Main navigation">
         <ul>
           {NAV.map(([id, label]) => (
@@ -38,7 +41,13 @@ export function Header() {
           ))}
         </ul>
       </nav>
-      <button className="theme-toggle" onClick={toggleTheme} aria-label={light ? 'Switch to dark mode' : 'Switch to light mode'} title={light ? 'Dark mode' : 'Light mode'}>{light ? '☾' : '☀'}</button>
+      <button className="theme-toggle" onClick={toggleTheme} aria-label={light ? 'Switch to dark mode' : 'Switch to light mode'} title={light ? 'Dark mode' : 'Light mode'}>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          {light
+            ? <path d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z" />
+            : <><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500L19 19M19 5l-1.500 1.500M6.500 17.500L5 19" /></>}
+        </svg>
+      </button>
     </header>
   )
 }
@@ -47,10 +56,31 @@ const Spark = ({ className }: { className: string }) => (
   <svg className={`spark ${className}`} viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z" /></svg>
 )
 
-export function ContactIcons({ big }: { big?: boolean }) {
+const Line = ({ d, size = 22, label }: { d: React.ReactNode; size?: number; label?: string }) => (
+  <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}>{d}</svg>
+)
+
+const ICONS = {
+  edu: <><path d="M2 9l10-5 10 5-10 5z" /><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5" /></>,
+  defense: <><rect x="3" y="4" width="18" height="12" rx="2" /><path d="M8 20h8M12 16v4" /></>,
+  cert: <><circle cx="12" cy="9" r="5" /><path d="M8.5 13.5L7 21l5-3 5 3-1.5-7.5" /></>,
+  flag: <path d="M5 21V4M5 4h11l-2 4 2 4H5" />,
+  server: <><rect x="3" y="4" width="18" height="7" rx="2" /><rect x="3" y="13" width="18" height="7" rx="2" /><path d="M7 7.5h.01M7 16.5h.01" /></>,
+  screen: <><rect x="3" y="4" width="18" height="14" rx="2" /><path d="M3 9h18M8 21h8" /></>,
+  data: <><ellipse cx="12" cy="5.5" rx="8" ry="3" /><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" /></>,
+  tool: <path d="M14.5 6.5a4 4 0 01-5 5L4 17l3 3 5.500-5.500a4 4 0 005-5l-2.500 2.500-3-3z" />,
+  work: <><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M9 7V5a1 1 0 011-1h4a1 1 0 011 1v2M3 13h18" /></>,
+  shield: <><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z" /><path d="M9 12l2 2 4-4" /></>,
+  goal: <><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="4.5" /><circle cx="12" cy="12" r=".8" /></>,
+  role: <><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" /></>,
+  duration: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>,
+  links: <><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1" /><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1" /></>,
+}
+
+export function ContactIcons() {
   const { contacts } = useContent()
   return (
-    <ul className={`contact-icons${big ? ' big' : ''}`} aria-label="Contacts">
+    <ul className="contact-icons" aria-label="Contacts">
       {contacts.map((c) => {
         const url = contactIcon(c.label)
         const inner = url ? <img src={url} alt="" width="22" height="22" /> : <span aria-hidden="true">✉</span>
@@ -75,31 +105,37 @@ export function Hero() {
   ]
   return (
     <section id="top" className="band hero" aria-labelledby="hero-title">
-      <div className="wrap">
-        <div className="hero-info">
-        <p className="hi">Hi, I am</p>
-        <h1 id="hero-title"><Ph>{profile.name}</Ph></h1>
-        <p className="role"><span className="hl">{profile.role}</span></p>
-        <ContactIcons />
-        <a className="btn" href={safeHref(profile.cv)} download>Download my CV</a>
-        <dl className="stats-card">
-          {stats.map(([n, label]) => <div key={label}><dd>{n}</dd><dt>{label}</dt></div>)}
-        </dl>
+      <div className="wrap hero-panel">
+        <div className="hero-card">
+          <p className="hi">Hi, I am <Ph>{profile.name}</Ph></p>
+          <h1 id="hero-title">{profile.role}</h1>
+          <a className="btn" href={safeHref(profile.cv)} download>Download my CV</a>
+          <ContactIcons />
+          <dl className="stats">
+            {stats.map(([n, label]) => <div key={label}><dd>{n}</dd><dt>{label}</dt></div>)}
+          </dl>
         </div>
         <div className="portrait-wrap">
           <Spark className="s1" /><Spark className="s2" /><Spark className="s3" />
-          <img className="portrait" src={safeHref(profile.photo)} alt="Portrait" width="260" height="290" />
+          <img className="portrait" src={safeHref(profile.photo)} alt="Portrait" width="320" height="320" />
         </div>
       </div>
     </section>
   )
 }
 
-function Band({ id, tone, title, children }: { id: string; tone: string; title: React.ReactNode; children: React.ReactNode }) {
+// Titre de section : grand titre en capitales + sous-titre à gauche, action en pilule à droite.
+function Band({ id, title, sub, action, children }: { id: string; title: React.ReactNode; sub: React.ReactNode; action?: React.ReactNode; children: React.ReactNode }) {
   return (
-    <section id={id} className={`band ${tone}`} aria-labelledby={`${id}-title`}>
+    <section id={id} className="band" aria-labelledby={`${id}-title`}>
       <div className="wrap">
-        <h2 id={`${id}-title`}>{title}</h2>
+        <div className="head">
+          <div>
+            <h2 id={`${id}-title`}>{title}</h2>
+            <p className="head-sub">{sub}</p>
+          </div>
+          {action}
+        </div>
         {children}
       </div>
     </section>
@@ -108,87 +144,134 @@ function Band({ id, tone, title, children }: { id: string; tone: string; title: 
 
 export function Tech({ name, label }: { name: string; label?: boolean }) {
   const url = iconUrl(name)
-  return url ? (
-    <li className="tech" title={name}>
-      <img src={url} alt={name} width="28" height="28" loading="lazy" />
-      {label && <span>{name}</span>}
+  return (
+    <li className={`tech${url && !label ? '' : ' txt'}`} title={name}>
+      {url && <img src={url} alt={label ? '' : name} width="20" height="20" loading="lazy" />}
+      {(label || !url) && <span>{name}</span>}
     </li>
-  ) : (
-    <li className="tech txt" title={name}>{name}</li>
   )
 }
 
-const Tags = ({ items }: { items: string[] }) => (
-  <ul className="tags" aria-label="Technologies">{items.map((t) => <Tech key={t} name={t} />)}</ul>
+const Tags = ({ items, label }: { items: string[]; label?: boolean }) => (
+  <ul className="tags" aria-label="Technologies">{items.map((t) => <Tech key={t} name={t} label={label} />)}</ul>
 )
 
-type Slide = { id: string; icon: React.ReactNode; title: string; date: React.ReactNode; sub: string; detail: React.ReactNode; href?: string; image?: string }
+type Step = { id: string; icon: React.ReactNode; title: string; date: React.ReactNode; sub: string; detail: React.ReactNode; href?: string; image?: string }
 
-const SLIDE_ICONS = {
-  edu: <><path d="M2 9l10-5 10 5-10 5z" /><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5" /></>,
-  defense: <><rect x="3" y="4" width="18" height="12" rx="2" /><path d="M8 20h8M12 16v4" /></>,
-  cert: <><circle cx="12" cy="9" r="5" /><path d="M8.5 13.5L7 21l5-3 5 3-1.5-7.5" /></>,
-  flag: <path d="M5 21V4M5 4h11l-2 4 2 4H5" />,
-}
-
-// Cartes extensibles : la carte active s'ouvre (détail + aperçu du document), les autres restent lisibles.
-function Slider({ slides }: { slides: Slide[] }) {
-  const [active, setActive] = useState(0)
-  return (
-    <ul className="slider">
-      {slides.map((s, i) => (
-        <li key={s.id} className={`slide${active === i ? ' active' : ''}`} onMouseEnter={() => setActive(i)}>
-          <button className="slide-rail" aria-expanded={active === i} onClick={() => setActive(i)} onFocus={() => setActive(i)}>
-            <span className="slide-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{s.icon}</svg></span>
-            <span className="slide-meta">
-              <span className="slide-date">{s.date}</span>
-              <span className="slide-title">{s.title}</span>
-              <span className="slide-sub">{s.sub}</span>
-            </span>
-          </button>
-          <div className="slide-open" inert={active !== i}>
-            <div className="slide-text">
-              <span className="idx">{s.sub} · {s.date}</span>
-              <h3>{s.title}</h3>
-              <p>{s.detail}</p>
-              {s.href && <a className="slide-link" href={s.href} target="_blank" rel="noreferrer">View document →</a>}
-            </div>
-            {s.image && (
-              <a className="slide-doc" href={s.href ?? s.image} target="_blank" rel="noreferrer" aria-label={`Open the document: ${s.title}`}>
-                <img src={s.image} alt={`Preview of ${s.title}`} loading="lazy" />
-              </a>
-            )}
-          </div>
-        </li>
-      ))}
-    </ul>
-  )
-}
-
+// Parcours : étapes en zigzag reliées par un chemin en pointillés ; le document s'affiche au survol ou au focus.
 export function About() {
   const { education, defense, certifications } = useContent()
-  const slides: Slide[] = [
-    { id: 'defense', icon: SLIDE_ICONS.defense, title: defense.title, date: defense.date, sub: 'Defense', detail: <Ph>{defense.detail}</Ph> },
+  const steps: Step[] = [
+    ...education.map((e, i) => ({ id: `edu${i}`, icon: ICONS.edu, title: e.title, date: <Ph>{e.period}</Ph>, sub: e.place, detail: e.detail })),
     ...certifications.map((c, i) => ({
-      id: `cert${i}`, icon: /pico|ctf/i.test(c.issuer + c.title) ? SLIDE_ICONS.flag : SLIDE_ICONS.cert, title: c.title, date: <Ph>{c.date}</Ph>,
+      id: `cert${i}`, icon: /pico|ctf/i.test(c.issuer + c.title) ? ICONS.flag : ICONS.cert, title: c.title, date: <Ph>{c.date}</Ph>,
       sub: c.issuer, detail: <Ph>{c.detail}</Ph>, href: safeHref(c.href), image: safeHref(c.image),
     })),
+    { id: 'defense', icon: ICONS.defense, title: defense.title, date: defense.date, sub: 'Defense', detail: <Ph>{defense.detail}</Ph> },
   ]
   return (
-    <Band id="about" tone="band-magenta" title={<>My <span className="hl">journey</span></>}>
-      {education.map((e, i) => (
-        <div key={i} className="edu">
-          <h3>{e.title}</h3>
-          <p className="edu-meta">{e.place} · <Ph>{e.period}</Ph></p>
-          {e.detail && <p className="edu-detail">{e.detail}</p>}
-        </div>
-      ))}
-      <Slider slides={slides} />
+    <Band id="about" title={<>My <span className="hl">journey</span></>} sub="Education, certificates and final-year defense."
+      action={<a className="btn btn-soft" href="#experience">See experience</a>}>
+      <ol className="path">
+        {steps.map((s, i) => (
+          <li key={s.id}>
+            <span className="step-ico"><Line d={s.icon} size={30} /></span>
+            {i < steps.length - 1 && (
+              <svg className="wire" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <path d={i % 2 ? 'M0 100C60 100 40 0 100 0' : 'M0 0C60 0 40 100 100 100'} vectorEffect="non-scaling-stroke" />
+              </svg>
+            )}
+            <h3>{s.title}</h3>
+            <p className="step-meta">{s.date} · {s.sub}</p>
+            <p className="step-text">{s.detail}</p>
+            {s.href && <a className="step-link" href={s.href} target="_blank" rel="noreferrer">View document →</a>}
+            {s.image && <img className="step-doc" src={s.image} alt={`Preview of ${s.title}`} loading="lazy" />}
+          </li>
+        ))}
+      </ol>
     </Band>
   )
 }
 
-// Bouton de fin de carte : le lien de déploiement s'il existe, sinon le premier lien (GitHub).
+// Stack : une colonne par groupe, des bulles qui flottent ; les réalisations s'affichent au survol ou au focus.
+export function Stack() {
+  const { stack } = useContent()
+  let k = 0
+  return (
+    <Band id="stack" title={<>My <span className="hl">stack</span></>} sub="Hover a bubble to see where I used it."
+      action={<a className="btn btn-soft" href="#projects">See projects</a>}>
+      <div className="galaxy">
+        {stack.map((g) => (
+          <div key={g.group} className="cluster">
+            <h3>{g.group}</h3>
+            <ul>
+              {g.items.map((it) => (
+                <li key={it.name} className="orb" tabIndex={0} style={{ '--i': k++ } as React.CSSProperties}>
+                  <span className="orb-ico">{iconUrl(it.name) ? <img src={iconUrl(it.name)} alt="" width="30" height="30" loading="lazy" /> : <b aria-hidden="true">{'{ }'}</b>}</span>
+                  <span className="orb-name">{it.name}</span>
+                  <span className="tip">{it.usedIn.length ? it.usedIn.join(' · ') : <Ph>[to be linked]</Ph>}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </Band>
+  )
+}
+
+// Carte : bulle + nom fixes en haut, contenu qui glisse vers les détails, actions en bas.
+function ShowCard({ mark, open, onToggle, front, back, title, meta, action }: {
+  mark: React.ReactNode; open: boolean; onToggle: () => void
+  front: React.ReactNode; back: React.ReactNode; title: string; meta?: React.ReactNode; action?: React.ReactNode
+}) {
+  return (
+    <article className="show" onKeyDown={(ev) => ev.key === 'Escape' && open && onToggle()}>
+      <header>
+        <span className="mark" aria-hidden="true">{mark}</span>
+        <div>
+          <h3>{title}</h3>
+          {meta && <p className="meta">{meta}</p>}
+        </div>
+      </header>
+      <div className={`slide${open ? ' open' : ''}`}>
+        <div className="track">
+          <div className="pane" inert={open}>{front}</div>
+          <div className="pane" inert={!open}>{back}</div>
+        </div>
+      </div>
+      <div className="show-foot">
+        <button className="pill" aria-expanded={open} aria-label={`${open ? 'Back from' : 'Details of'} ${title}`} onClick={onToggle}>{open ? '← Back' : 'Details'}</button>
+        {action}
+      </div>
+    </article>
+  )
+}
+
+export function Experience() {
+  const e = useContent().experience
+  const [open, setOpen] = useState<number | null>(null)
+  return (
+    <Band id="experience" title={<>My <span className="hl">experience</span></>} sub={<>{e.company} · {e.type} · <Ph>{e.period}</Ph></>}
+      action={<a className="btn btn-soft" href="#contact">Get in touch</a>}>
+      <p className="note">{e.note}</p>
+      <div className="trio">
+        {e.apps.map((a, i) => (
+          <ShowCard key={a.name} mark={<Line d={i % 2 ? ICONS.shield : ICONS.work} size={26} />} open={open === i} onToggle={() => setOpen(open === i ? null : i)} title={a.name}
+            front={<>
+              <p className="show-text">{a.intro}</p>
+              {a.highlight && <p className="fact">{a.highlight}</p>}
+              <Tags items={a.stack} />
+            </>}
+            back={<ul className="points">{a.points.map((x) => <li key={x}>{x}</li>)}</ul>}
+          />
+        ))}
+      </div>
+    </Band>
+  )
+}
+
+// Bouton rond d'une carte projet : le lien de déploiement s'il existe, sinon le premier lien (GitHub).
 const primaryLink = (links: { label: string; href: string }[] = []) => {
   const ok = links.filter((l) => safeHref(l.href))
   return ok.find((l) => /demo|live|deploy/i.test(l.label)) ?? ok[0]
@@ -196,166 +279,79 @@ const primaryLink = (links: { label: string; href: string }[] = []) => {
 
 export function Projects() {
   const { projects } = useContent()
-  const [all, setAll] = useState(false)
-  const shown = all ? projects : projects.slice(0, 3)
+  const [open, setOpen] = useState<string | null>(null)
   return (
-    <Band id="projects" tone="band-indigo" title={<>My <span className="hl">projects</span> <small>academic · HEI</small></>}>
-      <div className="pgrid">
-        {shown.map((p, i) => {
+    <Band id="projects" title={<>My <span className="hl">projects</span></>} sub="Academic projects at HEI."
+      action={<a className="btn btn-soft" href="https://github.com/SalomiaZK" target="_blank" rel="noreferrer">All on GitHub</a>}>
+      <div className="works">
+        {projects.map((p, i) => {
           const main = primaryLink(p.links)
           const links = (p.links ?? []).filter((l) => safeHref(l.href))
           return (
-            <article key={p.id} className="pcard">
-              <header>
-                <span className="pmark" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                <div>
-                  <h4>{p.name}</h4>
-                  <p>{p.summary}</p>
+            <ShowCard key={p.id} mark={String(i + 1).padStart(2, '0')} open={open === p.id} onToggle={() => setOpen(open === p.id ? null : p.id)} title={p.name} meta={<Ph>{p.kind}</Ph>}
+              action={main && <a className="visit" href={safeHref(main.href)} target="_blank" rel="noreferrer">{main.label} ↗</a>}
+              front={<>
+                <div className="cover" aria-hidden="true">
+                  {p.stack.map((t, k) => (
+                    <span key={t} className={`chip${iconUrl(t) ? '' : ' txt'}`} style={{ '--i': k } as React.CSSProperties} title={t}>
+                      {iconUrl(t) ? <img src={iconUrl(t)} alt="" width="30" height="30" loading="lazy" /> : t}
+                    </span>
+                  ))}
                 </div>
-              </header>
-              <Tags items={p.stack} />
-              <details>
-                <summary>+ details</summary>
+                <p className="show-text">{p.summary}</p>
+                <p className="sr">Technologies: {p.stack.join(', ')}</p>
+              </>}
+              back={
                 <dl className="p-details">
-                  <div><dt title="Goal"><DetailIcon d={DETAIL_ICONS.goal} label="Goal" /></dt><dd>{p.goal}</dd></div>
-                  <div><dt title="My role"><DetailIcon d={DETAIL_ICONS.role} label="My role" /></dt><dd><Ph>{p.role}</Ph></dd></div>
-                  <div><dt title="Duration"><DetailIcon d={DETAIL_ICONS.duration} label="Duration" /></dt><dd>{p.duration}</dd></div>
-                  {links.length > 1 && (
-                    <div><dt title="Links"><DetailIcon d={DETAIL_ICONS.links} label="Links" /></dt><dd className="p-links">{links.map((l) => <a key={l.label} href={safeHref(l.href)} target="_blank" rel="noreferrer">{l.label} ↗</a>)}</dd></div>
+                  <div><dt><Line d={ICONS.goal} size={18} label="Goal" /></dt><dd>{p.goal}</dd></div>
+                  <div><dt><Line d={ICONS.role} size={18} label="My role" /></dt><dd><Ph>{p.role}</Ph></dd></div>
+                  <div><dt><Line d={ICONS.duration} size={18} label="Duration" /></dt><dd>{p.duration}</dd></div>
+                  {links.length > 0 && (
+                    <div><dt><Line d={ICONS.links} size={18} label="Links" /></dt><dd className="p-links">{links.map((l) => <a key={l.label} href={safeHref(l.href)} target="_blank" rel="noreferrer">{l.label} ↗</a>)}</dd></div>
                   )}
                 </dl>
-              </details>
-              <div className="pfoot">
-                <div className="pmeta"><b><Ph>{p.kind}</Ph></b><small>Academic project</small></div>
-                {main
-                  ? <a className="btn pbtn" href={safeHref(main.href)} target="_blank" rel="noreferrer">{main.label} ↗</a>
-                  : <span className="pbtn off">No link yet</span>}
-              </div>
-            </article>
+              }
+            />
           )
         })}
-      </div>
-      {projects.length > 3 && (
-        <button className="btn btn-ghost more" aria-expanded={all} onClick={() => setAll(!all)}>{all ? 'See less' : 'See more'}</button>
-      )}
-    </Band>
-  )
-}
-
-const DETAIL_ICONS = {
-  goal: <><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="4.5" /><circle cx="12" cy="12" r=".8" /></>,
-  role: <><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" /></>,
-  duration: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>,
-  links: <><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1" /><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1" /></>,
-}
-const DetailIcon = ({ d, label }: { d: React.ReactNode; label: string }) => (
-  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" role="img" aria-label={label}>{d}</svg>
-)
-
-const AppIcon = ({ index, size = 30 }: { index: number; size?: number }) => (
-  <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    {index % 2 === 0
-      ? <><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M9 7V5a1 1 0 011-1h4a1 1 0 011 1v2M3 13h18" /></>
-      : <><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z" /><path d="M9 12l2 2 4-4" /></>}
-  </svg>
-)
-
-// Cartes portrait façon carrousel : marque + icône en haut, compteur, gros titre, texte, encadré « fait marquant », technologies en pied.
-export function Experience() {
-  const e = useContent().experience
-  const [open, setOpen] = useState<number | null>(null)
-  return (
-    <Band id="experience" tone="band-ivory" title={<>My <span className="hl">experience</span></>}>
-      <p className="meta">{e.company} · {e.type} · <Ph>{e.period}</Ph></p>
-      <p className="lede">{e.note}</p>
-      <div className="xgrid">
-        {e.apps.map((a, i) => (
-          <article key={a.name} className={`xc${i % 2 ? ' alt' : ''}`} onKeyDown={(ev) => ev.key === 'Escape' && open === i && setOpen(null)}>
-            <header className="xc-top">
-              <span className="xc-brand">{e.company}</span>
-              <span className="xc-line" aria-hidden="true" />
-              <span className="xc-ico"><AppIcon index={i} size={16} /></span>
-            </header>
-            {/* Fixes : ligne du haut, numéro et nom. La description, l'encadré et les technologies glissent vers les détails (les technologies n'y reviennent pas). */}
-            <span className="xc-count">{String(i + 1).padStart(2, '0')} / {String(e.apps.length).padStart(2, '0')}</span>
-            <h3>{a.name}</h3>
-            <div className={`xc-slider grow${open === i ? ' open' : ''}`}>
-              <div className="xc-track">
-                <div className="xc-pane" inert={open === i}>
-                  <p className="xc-text">{a.intro}</p>
-                  {a.highlight && <div className="xc-hl"><small>Key fact</small><strong>{a.highlight}</strong></div>}
-                </div>
-                <div className="xc-pane" inert={open !== i}>
-                  <ul className="points xc-points">{a.points.map((x) => <li key={x}>{x}</li>)}</ul>
-                </div>
-              </div>
-            </div>
-            <div className="xc-foot">
-              <div className={`xc-slider${open === i ? ' open' : ''}`}>
-                <div className="xc-track">
-                  <div className="xc-pane" inert={open === i}><Tags items={a.stack} /></div>
-                  <div className="xc-pane" inert aria-hidden="true" />
-                </div>
-              </div>
-              <button className="xc-more" aria-expanded={open === i} onClick={() => setOpen(open === i ? null : i)}>{open === i ? '← Back' : 'See details →'}</button>
-            </div>
-          </article>
-        ))}
-      </div>
-    </Band>
-  )
-}
-
-const Icon = ({ name, size }: { name: string; size: number }) =>
-  iconUrl(name)
-    ? <img src={iconUrl(name)} alt="" width={size} height={size} loading="lazy" />
-    : <b className="glyph" aria-hidden="true" style={size > 40 ? { width: '4.2rem', height: '4.2rem' } : undefined}>{'{ }'}</b>
-
-// Technologies marked "orbit" in the admin fill three rows (5, 4, 3); the others float around them.
-const ROWS = [5, 4, 3]
-
-export function Stack() {
-  const { stack } = useContent()
-  const all = stack.flatMap((g) => g.items)
-  const main = all.filter((i) => i.orbit).slice(0, 12)
-  const rest = all.filter((i) => !main.includes(i))
-  const rows: (typeof main)[] = []
-  let at = 0
-  for (const n of ROWS) { rows.push(main.slice(at, at + n)); at += n }
-  let k = 0
-  return (
-    <Band id="stack" tone="band-space" title={<>My <span className="hl">stack</span></>}>
-      <div className="orbit">
-        {rows.filter((row) => row.length).map((row, r) => (
-          <ul key={r} className="orbit-row" aria-label={`Technologies, row ${r + 1}`}>
-            {row.map((it) => (
-              <li key={it.name} className="planet" tabIndex={0} style={{ '--i': k++ } as React.CSSProperties}>
-                <Icon name={it.name} size={44} />
-                <strong>{it.name}</strong>
-                <span>{it.usedIn.length ? it.usedIn.join(' · ') : <Ph>[to be linked]</Ph>}</span>
-              </li>
-            ))}
-          </ul>
-        ))}
-      </div>
-      <div className="drifters">
-        {rest.map((it, n) => (
-          <div key={it.name} className={`planet small d${n % 4}`} tabIndex={0} style={{ '--i': n + 3 } as React.CSSProperties}>
-            <Icon name={it.name} size={32} />
-            <strong>{it.name}</strong>
-            <span>{it.usedIn.length ? it.usedIn.join(' · ') : <Ph>[to be linked]</Ph>}</span>
-          </div>
-        ))}
       </div>
     </Band>
   )
 }
 
 export function Contact() {
+  const { contacts } = useContent()
   return (
-    <Band id="contact" tone="band-blush" title={<>Get in <span className="hl">touch</span></>}>
-      <p className="collab">Wanna collab? Any interesting projects?</p>
-      <ContactIcons big />
-    </Band>
+    <section id="contact" className="band talk" aria-labelledby="contact-title">
+      <div className="wrap">
+        <h2 id="contact-title">Get in <span className="hl">touch</span></h2>
+        <p className="head-sub">Wanna collab? Any interesting projects?</p>
+        <ul className="channels">
+          {contacts.map((c, i) => {
+            const url = contactIcon(c.label)
+            const inner = <><span className="orb-ico">{url ? <img src={url} alt="" width="26" height="26" /> : <Line d={<><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 7 9-7" /></>} size={28} />}</span><span>{c.label}</span></>
+            return <li key={c.label} style={{ '--i': i } as React.CSSProperties}>{safeHref(c.href) ? <a href={safeHref(c.href)}>{inner}</a> : <span>{inner}</span>}</li>
+          })}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+export function Footer() {
+  const { profile, contacts } = useContent()
+  const mail = contacts.find((c) => safeHref(c.href)?.startsWith('mailto:'))
+  return (
+    <footer>
+      <div className="wrap foot">
+        <a href="#top" className="logo"><Ph>{profile.name}</Ph></a>
+        <div>
+          {mail && <a className="foot-mail" href={safeHref(mail.href)}>{safeHref(mail.href)!.slice(7)}</a>}
+          <p>© {new Date().getFullYear()} · Built with React and TypeScript</p>
+        </div>
+        <ul aria-label="Sections">{NAV.slice(1).map(([id, label]) => <li key={id}><a href={`#${id}`}>{label}</a></li>)}</ul>
+        <ul aria-label="Elsewhere">{contacts.filter((c) => /^https?:/.test(safeHref(c.href) ?? '')).map((c) => <li key={c.label}><a href={safeHref(c.href)}>{c.label}</a></li>)}</ul>
+      </div>
+    </footer>
   )
 }
